@@ -92,11 +92,27 @@ describe('archiving attachments in OpenCloud', () => {
     expect(api.calls('proxy.fetch').filter((c) => c.args[2]?.method === 'PUT')).toHaveLength(0);
   });
 
-  it('copies a locally attached file in the background without blocking', async () => {
-    const api = apiFor();
-    const result = await autoArchive(api, { fileId: 'f1' });
+  it('takes the staged file id the composer passes and finishes before returning', async () => {
+    const puts = [];
+    const api = apiFor({ fetchHandler: async (cred, url, init) => {
+      if (url.endsWith('/graph/v1.0/me')) return proxyResponse(JSON.stringify({ id: 'u', displayName: 'Alice', onPremisesSamAccountName: 'alice' }));
+      if (url.endsWith('/graph/v1.0/me/drives')) return proxyResponse(JSON.stringify({ value: [{ id: SPACE, driveType: 'personal' }] }));
+      if (init?.method === 'PROPFIND' && init.headers?.Depth === '0') return proxyResponse('', { status: 404 });
+      if (init?.method === 'PROPFIND') return proxyResponse(`<d:multistatus xmlns:d="DAV:"><d:response><d:href>/dav/spaces/storage-users-1$abc/Attachments/</d:href><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop><d:status>HTTP/1.1 200 OK</d:status></d:propstat></d:response></d:multistatus>`, { status: 207 });
+      if (init?.method === 'MKCOL') return proxyResponse('', { status: 201 });
+      if (init?.method === 'PUT') { puts.push([url, init.body]); return proxyResponse('', { status: 201 }); }
+      return proxyResponse('', { status: 500 });
+    } });
+
+    const result = await autoArchive(api, 'staged-1');
+
     expect(result).toBeUndefined();
-    await vi.waitFor(() => expect(api.calls('toast.success')).toHaveLength(1));
+    expect(api.calls('upfiles.get')[0].args).toEqual(['staged-1']);
+    // Awaited: the copy must be finished before the composer deletes its
+    // staged file, or the upload is cancelled mid-transfer.
+    expect(puts).toHaveLength(1);
+    expect(puts[0][1].size).toBe(5);
+    expect(api.calls('toast.success')).toHaveLength(1);
     expect(api.calls('toast.success')[0].args[0]).toContain('Copied file.pdf to OpenCloud');
   });
 

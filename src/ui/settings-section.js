@@ -44,6 +44,14 @@ function PluginOptions({ api, settings, update }) {
       label: t('setting.archiveAttachments'),
     })),
     h(SettingRow, {
+      label: t('setting.archiveIncoming'),
+      description: t('setting.archiveIncoming.help'),
+    }, h(Switch, {
+      checked: settings.archiveIncoming,
+      onChange: (checked) => update({ archiveIncoming: checked }),
+      label: t('setting.archiveIncoming'),
+    })),
+    h(SettingRow, {
       label: t('setting.archiveFolder'),
       description: t('setting.archiveFolder.help'),
       htmlFor: 'opencloud-archive-folder',

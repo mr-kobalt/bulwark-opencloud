@@ -163,10 +163,12 @@
   "connect.howtoToken": "App Token: in OpenCloud open Settings → App Tokens, create a token and copy it.",
   "connect.howtoDialog": "In the next dialog, enter the username as Username and the App Token as Password or key.",
   "settings.options": "OpenCloud settings",
-  "settings.optionsHelp": "Options for attachment copies and share links.",
+  "settings.optionsHelp": "Options for attachment copies from sent and received mail, and for share links.",
   "settings.loading": "Loading settings…",
   "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
   "share.passwordRequired": "OpenCloud requires a password for public links.",
   "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-  "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
+  "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
+  "setting.archiveIncoming": "Also copy attachments from received mail",
+  "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
 }

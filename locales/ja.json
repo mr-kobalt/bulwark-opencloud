@@ -168,5 +168,7 @@
   "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
   "share.passwordRequired": "OpenCloud requires a password for public links.",
   "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-  "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
+  "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
+  "setting.archiveIncoming": "Also copy attachments from received mail",
+  "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
 }

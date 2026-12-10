@@ -1,6 +1,6 @@
-// Keeps a copy of locally attached files in the user's OpenCloud. The copy
-// runs in the background: attaching must not wait for a second upload, and a
-// failure here never blocks the message.
+// Keeps a copy of locally attached files in the user's OpenCloud. The copy is
+// awaited so the composer cannot delete its staged file mid-transfer, but a
+// failure here is caught and never blocks the message.
 
 import { createClient } from './client.js';
 import { getConnection } from './connection.js';
@@ -63,9 +63,25 @@ export async function archiveCopy(api, conn, file, settings = {}) {
   return dest;
 }
 
+function copyOf(file, bytes, name) {
+  const type = file.type || 'application/octet-stream';
+  const lastModified = Number(file.lastModified) || Date.now();
+  try {
+    return new File([bytes], name, { type, lastModified });
+  } catch {
+    const blob = new Blob([bytes], { type });
+    blob.name = name;
+    return blob;
+  }
+}
+
 /**
  * onBeforeBlobUpload handler: copy a locally attached file to OpenCloud and
  * return undefined, so the composer still attaches the original file.
+ *
+ * The copy is awaited: the composer deletes its staged file as soon as this
+ * hook returns, so a background upload would race that deletion. Reading the
+ * bytes and finishing the copy here keeps the staged file alive.
  */
 export async function autoArchive(api, payload) {
   const settings = await loadPluginSettings(api).catch(() => null);
@@ -77,8 +93,17 @@ export async function autoArchive(api, payload) {
     if (typeof id !== 'string' || !id) return undefined;
     file = await api.upfiles.get(id).catch(() => null);
   }
-  if (!file || !Number(file.size)) return undefined;
+  if (!file || !Number.isFinite(Number(file.size))) return undefined;
   if (await takeFromCloud(api, file).catch(() => false)) return undefined;
+
+  const name = file.name || payload?.name || 'attachment';
+  let copy;
+  try {
+    copy = copyOf(file, await file.arrayBuffer(), name);
+  } catch (err) {
+    api.log?.warn?.('OpenCloud archive could not read the attachment', err);
+    return undefined;
+  }
 
   let conn;
   try {
@@ -89,20 +114,14 @@ export async function autoArchive(api, payload) {
   }
   if (!conn) return undefined;
 
-  const name = file.name || payload?.name || 'attachment';
-
-  // Start the copy and return at once: the composer keeps its normal
-  // attachment path, and the upload continues in the background.
-  void archiveCopy(api, conn, file, settings)
-    .then((path) => {
-      if (settings.archiveNotify !== false) {
-        api.toast.success(api.i18n.t('archive.done', { name, path }));
-      }
-    })
-    .catch((err) => {
-      if (err instanceof NcError && err.code === 'cancelled') return;
-      api.toast.error(api.i18n.t('archive.failed', { name, error: errorText(api.i18n.t, err) }));
-    });
-
+  try {
+    const path = await archiveCopy(api, conn, copy, settings);
+    if (settings.archiveNotify !== false) {
+      api.toast.success(api.i18n.t('archive.done', { name, path }));
+    }
+  } catch (err) {
+    if (err instanceof NcError && err.code === 'cancelled') return undefined;
+    api.toast.error(api.i18n.t('archive.failed', { name, error: errorText(api.i18n.t, err) }));
+  }
   return undefined;
 }

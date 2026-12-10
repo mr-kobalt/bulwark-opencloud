@@ -8,6 +8,7 @@ export const SETTINGS_KEY = 'settings:v1';
 
 export const DEFAULT_SETTINGS = {
   archiveAttachments: true,
+  archiveIncoming: false,
   archiveFolder: 'Attachments',
   archiveLayout: 'date',
   archiveNotify: true,
@@ -23,6 +24,7 @@ function numberInRange(value, fallback, min, max) {
 function normalize(settings) {
   return {
     archiveAttachments: settings.archiveAttachments !== false,
+    archiveIncoming: settings.archiveIncoming === true,
     archiveFolder: String(settings.archiveFolder || DEFAULT_SETTINGS.archiveFolder).trim() || DEFAULT_SETTINGS.archiveFolder,
     archiveLayout: settings.archiveLayout === 'flat' ? 'flat' : 'date',
     archiveNotify: settings.archiveNotify !== false,
@@ -39,6 +41,7 @@ export async function loadPluginSettings(api) {
   // not a choice the user made, and OpenCloud may disallow public expiry.
   const migrated = {
     archiveAttachments: legacy.archiveAttachments,
+    archiveIncoming: legacy.archiveIncoming,
     archiveFolder: legacy.archiveFolder,
     archiveLayout: legacy.archiveLayout,
     archiveNotify: legacy.archiveNotify,

@@ -8,12 +8,16 @@
 - Discover the personal space with Libre Graph, browse and search it over
   WebDAV, and use OpenCloud's old chunked upload for large files.
 - Copy files attached in the composer to `Attachments/<date>` in the user's
-  OpenCloud, in the background, with duplicate detection.
+  OpenCloud, with duplicate detection.
 - Create public read-only share links with Libre Graph `createLink`.
 - Settings for attachment copies and share-link expiry on the plugin's own
   Settings page.
+- Optional automatic archive of attachments from newly received mail, off by
+  default and using the same `Attachments/<date>` folder.
 
 ### Fixed
+- Outgoing attachment copies now finish before the composer can delete the
+  staged file, which previously surfaced as `Cancelled` and left no copy.
 - Share links now always carry a password, as OpenCloud's sharing service
   requires by default, and the password is shown after creation.
 - “Use another OpenCloud account” no longer removes the current token when the
