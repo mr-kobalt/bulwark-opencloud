@@ -6,6 +6,15 @@ This plugin is a fork of the Nextcloud plugin from
 [`bulwarkmail/plugins`](https://github.com/bulwarkmail/plugins), adapted to
 OpenCloud's authentication, WebDAV and Libre Graph APIs.
 
+## Screenshots
+
+| | |
+| --- | --- |
+| ![OpenCloud page](screenshots/files-page-light.png) | ![Attach from OpenCloud](screenshots/attach-menu-light.png) |
+| ![OpenCloud file picker](screenshots/picker-light.png) | ![OpenCloud settings](screenshots/settings-connected-light.png) |
+
+![Connect OpenCloud](screenshots/connect-dialog-light.png)
+
 ## Connecting
 
 Open **Settings > OpenCloud** and choose **Connect OpenCloud**. The webmail

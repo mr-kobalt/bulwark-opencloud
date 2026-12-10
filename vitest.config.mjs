@@ -9,7 +9,7 @@ export default defineConfig({
   resolve: { alias: { '@plugin-host/ui': fileURLToPath(new URL('./test-utils/ui-kit.mjs', import.meta.url)) } },
   test: {
     include: ['test/**/*.test.{js,mjs}', 'test-utils/**/*.test.{js,mjs}'],
-    exclude: ['node_modules/**', 'e2e/**', 'test-env/**'],
+    exclude: ['node_modules/**', 'test-env/**'],
     environment: 'node',
     // Some suites bundle their plugin with esbuild in beforeAll; with every
     // file running at once that can take longer than the default 10 s.
