@@ -72,7 +72,7 @@
   "picker.sharing": "S'estan creant els enllaços…",
   "picker.selected": "Seleccionats: {count} ({size})",
   "picker.hint": "Trieu un o més fitxers.",
-  "picker.shareLinks": "Comparteix com a enllaç…",
+  "picker.shareLinks": "Comparteix com a enllaç",
   "picker.createLinks": "Afegeix els enllaços",
   "picker.attach": "Adjunta còpies",
   "composer.attachMenu": "Des de OpenCloud",

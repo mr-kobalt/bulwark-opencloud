@@ -72,7 +72,7 @@
   "picker.sharing": "Создаём ссылки…",
   "picker.selected": "Выбрано: {count} ({size})",
   "picker.hint": "Выберите один или несколько файлов.",
-  "picker.shareLinks": "Поделиться ссылкой…",
+  "picker.shareLinks": "Поделиться ссылкой",
   "picker.createLinks": "Добавить ссылки",
   "picker.attach": "Прикрепить копии",
   "composer.attachMenu": "Из OpenCloud",

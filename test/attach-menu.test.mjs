@@ -108,8 +108,12 @@ describe('the Attach menu entry', () => {
     const done = onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'c1' } });
     await screen.findByText('a.pdf');
     fireEvent.click(row('a.pdf'));
-    fireEvent.click(screen.getByRole('button', { name: 'Share as link…' }));
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Add links' })); });
+    fireEvent.click(screen.getByRole('button', { name: 'Share as link' }));
+    // The options open, but the buttons keep their names and order.
+    expect(screen.getAllByRole('button').slice(-3).map((b) => b.textContent.trim()))
+      .toEqual(['Cancel', 'Share as link', 'Attach copies']);
+    expect(screen.queryByRole('button', { name: 'Add links' })).toBeNull();
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Share as link' })); });
     await done;
     const [call] = api.calls('composer.replaceSelection');
     expect(call.args[0]).toBe('c1');

@@ -72,7 +72,7 @@
   "picker.sharing": "Linkek létrehozása…",
   "picker.selected": "Kijelölve: {count} ({size})",
   "picker.hint": "Válassz ki egy vagy több fájlt.",
-  "picker.shareLinks": "Megosztás linkként…",
+  "picker.shareLinks": "Megosztás linkként",
   "picker.createLinks": "Linkek hozzáadása",
   "picker.attach": "Másolatok csatolása",
   "composer.attachMenu": "A OpenCloudból",

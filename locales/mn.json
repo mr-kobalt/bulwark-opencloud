@@ -72,7 +72,7 @@
   "picker.sharing": "Холбоос үүсгэж байна…",
   "picker.selected": "Сонгосон: {count} ({size})",
   "picker.hint": "Нэг буюу хэд хэдэн файл сонгоно уу.",
-  "picker.shareLinks": "Холбоосоор хуваалцах…",
+  "picker.shareLinks": "Холбоосоор хуваалцах",
   "picker.createLinks": "Холбоос нэмэх",
   "picker.attach": "Хуулбар хавсаргах",
   "composer.attachMenu": "OpenCloud-оос",

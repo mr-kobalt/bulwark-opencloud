@@ -72,7 +72,7 @@
   "picker.sharing": "正在建立連結…",
   "picker.selected": "已選取：{count}（{size}）",
   "picker.hint": "選擇一個或多個檔案。",
-  "picker.shareLinks": "以連結分享…",
+  "picker.shareLinks": "以連結分享",
   "picker.createLinks": "加入連結",
   "picker.attach": "附加副本",
   "composer.attachMenu": "從 OpenCloud",

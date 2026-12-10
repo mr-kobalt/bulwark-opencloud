@@ -72,7 +72,7 @@
   "picker.sharing": "Se creează linkurile…",
   "picker.selected": "Selectate: {count} ({size})",
   "picker.hint": "Alegeți unul sau mai multe fișiere.",
-  "picker.shareLinks": "Partajați ca link…",
+  "picker.shareLinks": "Partajați ca link",
   "picker.createLinks": "Adăugați linkurile",
   "picker.attach": "Atașați copii",
   "composer.attachMenu": "Din OpenCloud",

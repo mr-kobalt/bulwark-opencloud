@@ -21,6 +21,8 @@
 - Account hints and connection instructions now describe username + App Token
   instead of an OpenCloud page sign-in.
 - Graph error messages are shown in the UI instead of only a bare 400.
+- The Attach dialog keeps its buttons in the same order and with the same
+  names while the link options are open.
 
 ### Changed
 - Rebranded from Nextcloud to OpenCloud.

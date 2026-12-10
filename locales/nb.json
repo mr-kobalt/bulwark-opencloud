@@ -72,7 +72,7 @@
   "picker.sharing": "Lager lenker…",
   "picker.selected": "Valgt: {count} ({size})",
   "picker.hint": "Velg én eller flere filer.",
-  "picker.shareLinks": "Del som lenke…",
+  "picker.shareLinks": "Del som lenke",
   "picker.createLinks": "Legg til lenker",
   "picker.attach": "Legg ved kopier",
   "composer.attachMenu": "Fra OpenCloud",

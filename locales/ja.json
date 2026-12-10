@@ -72,7 +72,7 @@
   "picker.sharing": "リンクを作成中…",
   "picker.selected": "選択済み: {count} ({size})",
   "picker.hint": "ファイルを 1 つ以上選んでください。",
-  "picker.shareLinks": "リンクで共有…",
+  "picker.shareLinks": "リンクで共有",
   "picker.createLinks": "リンクを追加",
   "picker.attach": "コピーを添付",
   "composer.attachMenu": "OpenCloud から",

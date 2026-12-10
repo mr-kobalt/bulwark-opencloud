@@ -102,11 +102,14 @@ export function PickerDialog({ api, client, onResult, report, composerId }) {
   };
 
   const none = !entries.length;
-  const attachButton = { id: 'attach', label: t('picker.attach'), variant: showShare ? 'secondary' : 'primary', disabled: none || !!busy, busy: busy?.kind === 'attach' };
-  const linksButton = { id: 'links', label: showShare ? t('picker.createLinks') : t('picker.shareLinks'), variant: showShare ? 'primary' : 'secondary', disabled: none || !!busy, busy: busy?.kind === 'share' };
+  const attachButton = { id: 'attach', label: t('picker.attach'), variant: 'primary', disabled: none || !!busy, busy: busy?.kind === 'attach' };
+  const linksButton = { id: 'links', label: t('picker.shareLinks'), variant: 'secondary', disabled: none || !!busy, busy: busy?.kind === 'share' };
+  // Keep the order and labels fixed. The first click opens the password and
+  // expiry options; the second creates the links.
   const buttons = [
     { id: 'cancel', label: t('common.cancel'), variant: 'secondary' },
-    ...(showShare ? [attachButton, linksButton] : [linksButton, attachButton]),
+    linksButton,
+    attachButton,
   ];
   const click = (id) => {
     if (id === 'cancel') {

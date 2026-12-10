@@ -72,7 +72,7 @@
   "picker.sharing": "Vytvářejí se odkazy…",
   "picker.selected": "Vybráno: {count} ({size})",
   "picker.hint": "Vyberte jeden nebo více souborů.",
-  "picker.shareLinks": "Sdílet jako odkaz…",
+  "picker.shareLinks": "Sdílet jako odkaz",
   "picker.createLinks": "Přidat odkazy",
   "picker.attach": "Připojit kopie",
   "composer.attachMenu": "Z OpenCloudu",

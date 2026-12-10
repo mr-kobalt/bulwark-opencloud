@@ -72,7 +72,7 @@
   "picker.sharing": "Bağlantılar oluşturuluyor…",
   "picker.selected": "Seçili: {count} ({size})",
   "picker.hint": "Bir veya daha fazla dosya seçin.",
-  "picker.shareLinks": "Bağlantı olarak paylaş…",
+  "picker.shareLinks": "Bağlantı olarak paylaş",
   "picker.createLinks": "Bağlantıları ekle",
   "picker.attach": "Kopyalarını ekle",
   "composer.attachMenu": "OpenCloud'dan",

@@ -72,7 +72,7 @@
   "picker.sharing": "در حال ساخت لینک‌ها…",
   "picker.selected": "انتخاب‌شده: {count} ({size})",
   "picker.hint": "یک یا چند فایل انتخاب کنید.",
-  "picker.shareLinks": "اشتراک‌گذاری به صورت لینک…",
+  "picker.shareLinks": "اشتراک‌گذاری به صورت لینک",
   "picker.createLinks": "افزودن لینک‌ها",
   "picker.attach": "پیوست کردن رونوشت‌ها",
   "composer.attachMenu": "از OpenCloud",

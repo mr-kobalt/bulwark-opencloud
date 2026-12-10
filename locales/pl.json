@@ -72,7 +72,7 @@
   "picker.sharing": "Tworzenie linków…",
   "picker.selected": "Wybrano: {count} ({size})",
   "picker.hint": "Wybierz jeden lub więcej plików.",
-  "picker.shareLinks": "Udostępnij jako link…",
+  "picker.shareLinks": "Udostępnij jako link",
   "picker.createLinks": "Dodaj linki",
   "picker.attach": "Załącz kopie",
   "composer.attachMenu": "Z OpenCloud",

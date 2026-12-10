@@ -72,7 +72,7 @@
   "picker.sharing": "링크 만드는 중…",
   "picker.selected": "선택됨: {count}({size})",
   "picker.hint": "파일을 하나 이상 선택하세요.",
-  "picker.shareLinks": "링크로 공유…",
+  "picker.shareLinks": "링크로 공유",
   "picker.createLinks": "링크 추가",
   "picker.attach": "사본 첨부",
   "composer.attachMenu": "OpenCloud에서",

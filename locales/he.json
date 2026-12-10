@@ -72,7 +72,7 @@
   "picker.sharing": "יוצר קישורים…",
   "picker.selected": "נבחרו: {count} ({size})",
   "picker.hint": "בחרו קובץ אחד או יותר.",
-  "picker.shareLinks": "שיתוף כקישור…",
+  "picker.shareLinks": "שיתוף כקישור",
   "picker.createLinks": "הוספת קישורים",
   "picker.attach": "צירוף עותקים",
   "composer.attachMenu": "מ-OpenCloud",

@@ -72,7 +72,7 @@
   "picker.sharing": "Veido saites…",
   "picker.selected": "Atlasīti: {count} ({size})",
   "picker.hint": "Izvēlieties vienu vai vairākus failus.",
-  "picker.shareLinks": "Kopīgot kā saiti…",
+  "picker.shareLinks": "Kopīgot kā saiti",
   "picker.createLinks": "Pievienot saites",
   "picker.attach": "Pievienot kopijas",
   "composer.attachMenu": "No OpenCloud",

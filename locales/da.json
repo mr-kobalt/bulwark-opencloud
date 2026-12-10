@@ -72,7 +72,7 @@
   "picker.sharing": "Opretter links…",
   "picker.selected": "Valgt: {count} ({size})",
   "picker.hint": "Vælg en eller flere filer.",
-  "picker.shareLinks": "Del som link…",
+  "picker.shareLinks": "Del som link",
   "picker.createLinks": "Tilføj links",
   "picker.attach": "Vedhæft kopier",
   "composer.attachMenu": "Fra OpenCloud",

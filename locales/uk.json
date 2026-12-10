@@ -72,7 +72,7 @@
   "picker.sharing": "Створюємо посилання…",
   "picker.selected": "Вибрано: {count} ({size})",
   "picker.hint": "Виберіть один або кілька файлів.",
-  "picker.shareLinks": "Поділитися посиланням…",
+  "picker.shareLinks": "Поділитися посиланням",
   "picker.createLinks": "Додати посилання",
   "picker.attach": "Прикріпити копії",
   "composer.attachMenu": "З OpenCloud",
