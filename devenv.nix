@@ -34,6 +34,12 @@
     echo hello from $GREET
   '';
 
+  scripts.sync-upstream.exec = ''
+    git fetch upstream main
+    git subtree split --prefix=nextcloud upstream/main -b upstream-split
+    git merge --no-edit upstream-split
+  '';
+
   # https://devenv.sh/basics/
   enterShell = ''
     hello         # Run scripts directly
