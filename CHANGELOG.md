@@ -32,6 +32,8 @@
   names while the link options are open.
 
 ### Changed
+- Refreshed the plugin icon, banner and screenshots with official OpenCloud
+  artwork.
 - Rebranded from Nextcloud to OpenCloud.
 - Removed the Nextcloud Talk meeting button and the large-file "upload and
   replace with a link" flow. Share links remain available manually; local

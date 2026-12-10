@@ -160,3 +160,7 @@ The `devenv` shell also exposes `sync-upstream` for the same three commands.
 
 AGPL-3.0. This is a modified version of the Nextcloud plugin from
 `bulwarkmail/plugins`; see `LICENSE`.
+
+OpenCloud and the OpenCloud logo are trademarks of OpenCloud GmbH. The plugin
+icon and banner use the official OpenCloud logo from the
+[OpenCloud press kit](https://opencloud.eu/en/about-us/press).

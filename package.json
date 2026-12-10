@@ -1,6 +1,6 @@
 {
   "name": "bulwark-plugin-opencloud",
-  "version": "1.2.3-opencloud.5",
+  "version": "1.2.3-opencloud.6",
   "private": true,
   "type": "module",
   "scripts": {

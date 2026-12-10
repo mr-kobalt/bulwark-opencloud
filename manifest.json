@@ -1,7 +1,7 @@
 {
   "id": "opencloud",
   "name": "OpenCloud",
-  "version": "1.2.3-opencloud.5",
+  "version": "1.2.3-opencloud.6",
   "author": "Bulwark Mail Community; OpenCloud fork",
   "description": "Connect your OpenCloud: attach files from it as real attachments, save attachments and messages to it, and keep a copy of outgoing attachments in your OpenCloud. Your app token stays on the webmail server.",
   "type": "ui-extension",
@@ -24,8 +24,8 @@
   "banner": "media/banner.svg",
   "screenshots": [
     "media/screenshots/1-files.webp",
-    "media/screenshots/2-files-dark.webp",
-    "media/screenshots/3-attach.webp"
+    "media/screenshots/2-picker.webp",
+    "media/screenshots/3-settings.webp"
   ],
   "credentials": {
     "opencloud": {
