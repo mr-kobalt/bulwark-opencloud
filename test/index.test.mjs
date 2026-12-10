@@ -21,9 +21,10 @@ describe('first run', () => {
 
 describe('manifest', () => {
   it('keeps the app token in a user credential, never in settings', () => {
-    expect(manifest.credentials.opencloud).toEqual({ label: 'OpenCloud user ID and App Token', scope: 'user', inject: { type: 'basic' } });
+    expect(manifest.credentials.opencloud).toEqual({ label: 'OpenCloud', scope: 'user', inject: { type: 'basic' } });
     expect(manifest.credentials.nextcloud).toBeUndefined();
-    const fields = JSON.stringify({ ...manifest.settingsSchema, ...manifest.configSchema }).toLowerCase();
+    expect(manifest.settingsSchema).toBeUndefined();
+    const fields = JSON.stringify(manifest.configSchema).toLowerCase();
     expect(fields).not.toMatch(/password"\s*:\s*\{\s*"type"\s*:\s*"string"/);
     expect(Object.keys(manifest.configSchema)).toContain('serverUrl');
   });

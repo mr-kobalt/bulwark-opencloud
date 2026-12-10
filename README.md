@@ -8,13 +8,14 @@ OpenCloud's authentication, WebDAV and Libre Graph APIs.
 
 ## Connecting
 
-Open **Settings > Plugins > OpenCloud** and choose **Connect OpenCloud**. The
-webmail asks for:
+Open **Settings > OpenCloud** and choose **Connect OpenCloud**. The webmail
+asks for:
 
-- your **OpenCloud user ID** — find it under **Preferences** in OpenCloud.
-  With an identity provider in autoprovisioning mode this is the UUID, not the
-  login name.
+- your **OpenCloud username** — the name you use to sign in to OpenCloud.
 - an **App Token** — create one under **Settings > App Tokens** in OpenCloud.
+
+In the dialog, enter the username as **Username** and the token as
+**Password or key**.
 
 Bulwark's secret proxy stores the token on the server and adds it to every
 request; the plugin never sees it. Disconnecting forgets it in the webmail.
@@ -36,8 +37,10 @@ uploaded to Stalwart and attached to the message as normal MIME attachments —
 not as share links.
 
 **Share as link…** is also available when you want a public read-only
-OpenCloud link instead of an attachment. Such links are only reachable where
-the OpenCloud server is reachable.
+OpenCloud link instead of an attachment. OpenCloud requires a password for
+public links by default; the plugin generates one and shows it so it can be
+sent with or separately from the link. Such links are only reachable where the
+OpenCloud server is reachable.
 
 ## Automatic attachment archive
 
@@ -69,16 +72,18 @@ open it in the OpenCloud web interface.
 
 ## Settings
 
-User settings (Settings > Plugins > OpenCloud):
+User settings are on the plugin's own **Settings > OpenCloud** page:
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
-| Protect share links with a password | off | Start new share links with a password. |
-| Share links expire after (days) | 14 | Default expiry; 0 means no expiry. |
+| Share links expire after (days) | 0 | Default expiry; 0 means no expiry. |
 | Keep a copy of attachments in OpenCloud | on | Copy files attached in the composer to the archive folder. |
 | Attachment archive folder | `Attachments` | Where automatic copies go. |
 | Attachment archive layout | one folder per day | `date` or `flat`. |
 | Confirm attachment copies | on | Show a notification when a copy finishes. |
+
+Public links always get a password because OpenCloud's sharing service
+requires one by default.
 
 Admin setting (`serverUrl`): fixes the OpenCloud server, for example
 `https://cloud.example.com`. Users can only connect to that server and do not
@@ -92,6 +97,9 @@ have to type it. Leave empty to let users choose.
   Basic-auth password.
 - Bulwark's plugin proxy must be able to reach the OpenCloud origin. For a
   private address, list the origin in `PLUGIN_PROXY_PRIVATE_ORIGINS`.
+- OpenCloud's sharing service requires a password for public links by default
+  (`SHARING_PUBLIC_SHARE_MUST_HAVE_PASSWORD=true`). The plugin generates and
+  sends one automatically.
 - The webmail server needs no CORS configuration; all requests are
   server-to-server through the plugin proxy.
 

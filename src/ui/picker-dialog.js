@@ -9,6 +9,7 @@ import {
 import { attachEntries, shareEntries } from '../lib/attach.js';
 import { NcError, errorText } from '../lib/errors.js';
 import { formatSize } from '../lib/format.js';
+import { loadPluginSettings } from '../lib/settings.js';
 import { BrowserList, browserBar, useBrowser } from './browser.js';
 import { ShareOptions, defaultShareOptions } from './share-options.js';
 
@@ -19,7 +20,7 @@ export function PickerDialog({ api, client, onResult, report, composerId }) {
   const locale = api.i18n.getLocale();
   const [path, setPath] = useState('/');
   const [selected, setSelected] = useState(() => new Map());
-  const [share, setShare] = useState(() => defaultShareOptions(api.plugin.settings));
+  const [share, setShare] = useState(() => defaultShareOptions());
   const [showShare, setShowShare] = useState(false);
   const [busy, setBusy] = useState(null);
   const [error, setError] = useState(null);
@@ -28,7 +29,9 @@ export function PickerDialog({ api, client, onResult, report, composerId }) {
 
   useEffect(() => {
     api.storage.get(LAST_PATH_KEY).then((p) => { if (typeof p === 'string' && p) setPath(p); }).catch(() => {});
-    return () => abortRef.current?.abort();
+    let live = true;
+    loadPluginSettings(api).then((settings) => { if (live) setShare(defaultShareOptions(settings)); }).catch(() => {});
+    return () => { live = false; abortRef.current?.abort(); };
   }, []);
 
   const navigate = (p) => { setPath(p); void api.storage.set(LAST_PATH_KEY, p).catch(() => {}); };
@@ -82,8 +85,13 @@ export function PickerDialog({ api, client, onResult, report, composerId }) {
     setError(null);
     setBusy({ kind: 'share' });
     try {
+      let password = share.password.trim();
+      if (!password) {
+        password = await client.generatePassword();
+        setShare((current) => ({ ...current, password }));
+      }
       const links = await shareEntries(client, entries, {
-        password: share.usePassword ? share.password.trim() : '',
+        password,
         includePassword: share.includePassword,
         expireDate: share.expireDate,
       });

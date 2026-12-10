@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { NcError, errorFromResponse, errorFromException, errorText, needsSignIn, ERROR_CODES } from '../src/lib/errors.js';
+import { NcError, errorFromResponse, errorFromException, errorText, graphMessage, needsSignIn, ERROR_CODES } from '../src/lib/errors.js';
 import en from '../locales/en.json' with { type: 'json' };
 
 const t = (key) => en[key] ?? key;
@@ -33,6 +33,12 @@ describe('errors', () => {
     expect(errorText(t, err)).toBe('OpenCloud refused this. (Password needs to be at least 10 characters long.)');
     const dav = '<d:error xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns"><s:exception>X</s:exception><s:message>Insufficient space in /</s:message></d:error>';
     expect(errorFromResponse(res(507, dav)).detail).toBe('Insufficient space in /');
+  });
+
+  it('reads a Libre Graph error message', () => {
+    const body = JSON.stringify({ error: { code: 'invalidRequest', message: 'password protection is enforced' } });
+    expect(graphMessage(body)).toBe('password protection is enforced');
+    expect(errorFromResponse(res(400, body))).toMatchObject({ code: 'rejected', detail: 'password protection is enforced' });
   });
 
   it('gives a sentence, not a stack trace, for host exceptions', () => {

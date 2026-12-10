@@ -67,6 +67,21 @@ describe('the OpenCloud client', () => {
     expect(JSON.parse(init.body)).toEqual({ type: 'view', password: 'pw', expirationDateTime: '2026-11-01T23:59:59Z' });
   });
 
+  it('generates a password when the share link has none', async () => {
+    const bodies = [];
+    const a = api(async (cred, url, init) => {
+      if (url.endsWith('/createLink')) {
+        bodies.push(JSON.parse(init.body));
+        return proxyResponse(JSON.stringify({ id: '8', link: { webUrl: 'https://c.example/s/new' } }));
+      }
+      return proxyResponse(STAT, { status: 207 });
+    });
+    const share = await createClient(a, conn).share('/Docs/b.txt');
+    expect(share.password).toHaveLength(20);
+    expect(bodies[0].password).toBe(share.password);
+    expect(bodies[0].expirationDateTime).toBeUndefined();
+  });
+
   it('says plainly when sharing is not allowed', async () => {
     const a = api(async (cred, url) => {
       if (url.endsWith('/createLink')) return proxyResponse('<d:error><s:message>Public link sharing is disabled by the administrator</s:message></d:error>', { status: 403 });

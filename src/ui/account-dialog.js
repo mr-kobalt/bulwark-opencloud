@@ -13,7 +13,7 @@ export function AccountDialog({ api, connection, onResult }) {
   if (c.status === 'connected') {
     return h(Stack, { gap: 3 },
       h(Text, { weight: 'medium' }, connectedText(t, c.conn)),
-      h(Text, { tone: 'muted' }, t('connect.accountHint')),
+      h(Text, { tone: 'muted' }, t('connect.accountHintToken')),
       h(Text, { tone: 'muted', size: 'xs' }, t('settings.privacyOpenCloud')),
       h(DialogButtons, {
         buttons: [

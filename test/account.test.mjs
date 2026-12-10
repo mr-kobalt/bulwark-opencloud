@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 // The connected account is named as an OpenCloud account (display name and
 // login), so it can't be taken for the mail account, and can be switched.
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { fakeApi, proxyResponse } from '../test-utils/fake-api.mjs';
 import { accountName, connectedText } from '../src/lib/account.js';
 import { setApi } from '../src/lib/host.js';
+import { SETTINGS_KEY } from '../src/lib/settings.js';
 import { SettingsSection } from '../src/ui/settings-section.js';
 import manifest from '../manifest.json' with { type: 'json' };
 
@@ -41,10 +42,10 @@ describe('the settings section', () => {
       translations: manifest.locales,
       handlers: {
         'config.get': async () => ({ serverUrl: ORIGIN }),
-        'proxy.accounts': async () => [{ credentialId: 'opencloud', origin: ORIGIN, username: 'user-uuid', connected }],
+        'proxy.accounts': async () => [{ credentialId: 'opencloud', origin: ORIGIN, username: 'kobalt', connected }],
         'proxy.fetch': async (id, url) => {
           if (url.endsWith('/graph/v1.0/me')) {
-            return proxyResponse(JSON.stringify({ id: 'user-uuid', displayName: 'admin', onPremisesSamAccountName: 'admin' }));
+            return proxyResponse(JSON.stringify({ id: 'kobalt', displayName: 'admin', onPremisesSamAccountName: 'admin' }));
           }
           if (url.endsWith('/graph/v1.0/me/drives')) {
             return proxyResponse(JSON.stringify({ value: [{ id: 'storage-users-1$abc', driveType: 'personal' }] }));
@@ -52,7 +53,7 @@ describe('the settings section', () => {
           return proxyResponse('{}');
         },
         'proxy.disconnect': async () => { connected = false; return true; },
-        // The user cancels the host's server dialog: nothing else happens.
+        // The user cancels the host's connect dialog: the old account stays.
         'proxy.connect': async () => ({ connected: false }),
       },
     });
@@ -64,12 +65,27 @@ describe('the settings section', () => {
     const api = makeApi();
     await act(async () => { render(React.createElement(SettingsSection)); });
     await screen.findByText('Connected to OpenCloud at localhost:18080 as admin.');
-    expect(screen.getByText(/This is the OpenCloud account the app token belongs to/)).toBeTruthy();
+    expect(screen.getByText(/This is the OpenCloud account that owns the app token/)).toBeTruthy();
 
     await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Use another OpenCloud account' })); });
-    // Disconnect, then the host asks for the user id and token again.
-    expect(api.calls('proxy.disconnect')).toHaveLength(1);
-    expect(api.calls('proxy.connect')[0].args).toEqual(['opencloud', { mode: 'password', server: ORIGIN }]);
-    await screen.findByRole('button', { name: 'Connect OpenCloud' });
+    // The dialog opens without disconnecting; cancelling keeps the account.
+    expect(api.calls('proxy.disconnect')).toHaveLength(0);
+    expect(api.calls('proxy.connect')[0].args).toEqual(['opencloud', { mode: 'password', server: ORIGIN, username: 'kobalt' }]);
+    await screen.findByText('Connected to OpenCloud at localhost:18080 as admin.');
+    expect(screen.getByRole('button', { name: 'Use another OpenCloud account' })).toBeTruthy();
+  });
+
+  it('shows the plugin options on the plugin page', async () => {
+    const api = makeApi();
+    await act(async () => { render(React.createElement(SettingsSection)); });
+    await screen.findByText('OpenCloud settings');
+    expect(screen.getByText('Keep a copy of attachments in OpenCloud')).toBeTruthy();
+    expect(screen.getByDisplayValue('Attachments')).toBeTruthy();
+
+    const folder = screen.getByDisplayValue('Attachments');
+    fireEvent.change(folder, { target: { value: 'Mail copies' } });
+    await vi.waitFor(async () => {
+      expect(await api.storage.get(SETTINGS_KEY)).toMatchObject({ archiveFolder: 'Mail copies' });
+    });
   });
 });

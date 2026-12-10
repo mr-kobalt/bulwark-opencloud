@@ -3,13 +3,24 @@
 ## Unreleased
 
 ### Added
-- OpenCloud support: connect with an OpenCloud user ID and App Token through
+- OpenCloud support: connect with an OpenCloud username and App Token through
   Bulwark's secret proxy.
 - Discover the personal space with Libre Graph, browse and search it over
   WebDAV, and use OpenCloud's old chunked upload for large files.
 - Copy files attached in the composer to `Attachments/<date>` in the user's
   OpenCloud, in the background, with duplicate detection.
 - Create public read-only share links with Libre Graph `createLink`.
+- Settings for attachment copies and share-link expiry on the plugin's own
+  Settings page.
+
+### Fixed
+- Share links now always carry a password, as OpenCloud's sharing service
+  requires by default, and the password is shown after creation.
+- “Use another OpenCloud account” no longer removes the current token when the
+  dialog is cancelled.
+- Account hints and connection instructions now describe username + App Token
+  instead of an OpenCloud page sign-in.
+- Graph error messages are shown in the UI instead of only a bare 400.
 
 ### Changed
 - Rebranded from Nextcloud to OpenCloud.

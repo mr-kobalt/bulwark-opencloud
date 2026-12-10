@@ -43,6 +43,16 @@ export function ocsMessage(body) {
   return typeof message === 'string' && message !== 'OK' ? message : '';
 }
 
+/** A Libre Graph error answer's error.message, if any. */
+export function graphMessage(body) {
+  let data = body;
+  if (typeof data === 'string') {
+    try { data = JSON.parse(data); } catch { return ''; }
+  }
+  const message = data?.error?.message ?? data?.message;
+  return typeof message === 'string' ? message : '';
+}
+
 /** A WebDAV error answer's <s:message>, if any. */
 export function davMessage(body) {
   if (typeof body !== 'string') return '';
@@ -61,7 +71,7 @@ export function errorFromResponse(res, { kind } = {}) {
   }
   if (res.ok) return null;
   const status = Number(res.status) || 0;
-  const detail = ocsMessage(res.body) || davMessage(res.body);
+  const detail = graphMessage(res.body) || ocsMessage(res.body) || davMessage(res.body);
   const info = { status, detail };
   if (status === 400 && detail) return new NcError('rejected', info);
   if (status === 401) return new NcError('auth', info);

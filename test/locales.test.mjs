@@ -32,13 +32,16 @@ describe('translations', () => {
     }
   });
 
-  it('settings labels, help lines and choices are translation keys', () => {
-    const keys = [];
-    for (const field of Object.values(manifest.settingsSchema)) {
-      keys.push(field.label, field.description, ...(field.options ?? []));
-    }
-    expect(keys.length).toBeGreaterThan(10);
-    for (const key of keys) expect(en[key], key).toBeTypeOf('string');
+  it('the plugin page settings have labels and help lines', () => {
+    for (const key of [
+      'settings.options', 'settings.optionsHelp', 'settings.loading',
+      'setting.archiveAttachments', 'setting.archiveAttachments.help',
+      'setting.archiveFolder', 'setting.archiveFolder.help',
+      'setting.archiveLayout', 'setting.archiveLayout.help',
+      'setting.archiveNotify', 'setting.archiveNotify.help',
+      'setting.expiryDays', 'setting.expiryDays.help',
+      'share.passwordRequired', 'files.passwordHint',
+    ]) expect(en[key], key).toBeTypeOf('string');
   });
 
   it('every key the code uses exists in English', () => {

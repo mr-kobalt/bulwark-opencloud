@@ -49,8 +49,8 @@ export async function shareEntries(client, entries, { password = '', expireDate 
       name: entry.name,
       size: entry.isFolder ? 0 : entry.size,
       url: share.url,
-      password: password || '',
-      includePassword: !!(password && includePassword),
+      password: share.password || password || '',
+      includePassword: !!((share.password || password) && includePassword),
       expireDate: expireDate || '',
     });
   }

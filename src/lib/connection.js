@@ -46,7 +46,7 @@ export async function getConnection(api, { fixedServer } = {}) {
   if (!account || !account.connected) return null;
   const fixed = fixedServer === undefined ? await adminServer(api) : fixedServer;
   if (fixed && account.origin !== fixed) throw new NcError('wrong_server');
-  if (!account.username) throw new NcError('auth', { detail: 'OpenCloud user id missing' });
+  if (!account.username) throw new NcError('auth', { detail: 'OpenCloud username missing' });
 
   const key = userKey(account.origin, account.username);
   const cached = await api.storage.get(key);

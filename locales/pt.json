@@ -155,5 +155,18 @@
   "setting.archiveLayout": "Attachment archive layout",
   "setting.archiveLayout.help": "How automatic copies are sorted in the archive folder.",
   "setting.archiveNotify": "Confirm attachment copies",
-  "setting.archiveNotify.help": "Show a notification when a file was copied to OpenCloud."
+  "setting.archiveNotify.help": "Show a notification when a file was copied to OpenCloud.",
+  "connect.accountHintToken": "This is the OpenCloud account that owns the app token. To change it, connect again with another username and token. The current token stays until the new one is saved.",
+  "connect.introToken": "Connect your OpenCloud to attach files from it, save attachments to it and keep a copy of outgoing attachments.",
+  "connect.howtoTitle": "How to connect",
+  "connect.howtoUsername": "OpenCloud username: the name you use to sign in to OpenCloud.",
+  "connect.howtoToken": "App Token: in OpenCloud open Settings → App Tokens, create a token and copy it.",
+  "connect.howtoDialog": "In the next dialog, enter the username as Username and the App Token as Password or key.",
+  "settings.options": "OpenCloud settings",
+  "settings.optionsHelp": "Options for attachment copies and share links.",
+  "settings.loading": "Loading settings…",
+  "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
+  "share.passwordRequired": "OpenCloud requires a password for public links.",
+  "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
+  "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
 }

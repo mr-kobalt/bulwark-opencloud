@@ -2,7 +2,7 @@
 
 import { createElement as h, useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Button, EmptyState, Loading, Row, Section, SettingRow, Spinner, Stack,
+  Button, EmptyState, Loading, Row, Section, SettingRow, Spinner, Stack, Text,
 } from '@plugin-host/ui';
 import { adminServer, approveServer, disconnect, getConnection } from '../lib/connection.js';
 import { NcError, errorText, needsSignIn } from '../lib/errors.js';
@@ -46,6 +46,7 @@ export function useConnection(api) {
       const origin = await approveServer(api, {
         fixedServer: fixed,
         suggestedServer: suggestedServer ?? state.conn?.origin,
+        suggestedUsername: state.conn?.username,
       });
       if (!origin) { await refresh(); return null; }
       const conn = await getConnection(api, { fixedServer: fixed });
@@ -69,17 +70,13 @@ export function useConnection(api) {
     await refresh();
   }, [api, refresh]);
 
-  /** Disconnect this account and connect again, so another OpenCloud user can be chosen. */
+  /**
+   * Replace the account. The connect dialog saves the new token only when
+   * the user submits it, so cancelling keeps the existing connection.
+   */
   const switchAccount = useCallback(async () => {
-    const origin = state.conn?.origin;
-    try {
-      await disconnect(api);
-    } catch (err) {
-      api.toast.error(errorText(api.i18n.t, err));
-      return null;
-    }
-    return connect({ suggestedServer: origin });
-  }, [api, connect, state.conn]);
+    return connect({ suggestedServer: state.conn?.origin });
+  }, [connect, state.conn]);
 
   /** Call with any error from an OpenCloud request: switches to "expired" when the token stopped working. */
   const report = useCallback((err) => {
@@ -93,12 +90,12 @@ export function useConnection(api) {
 export function connectionMessage(t, c) {
   const fixedHost = c.fixed ? hostOf(c.fixed) : '';
   if (c.status === 'loading') return { icon: 'cloud', title: t('connect.checking') };
-  if (c.status === 'connecting') return { icon: 'cloud', title: t('connect.approving') };
+  if (c.status === 'connecting') return { icon: 'cloud', title: t('connect.connecting') };
   if (c.status === 'expired') return { icon: 'lock', title: t('connect.expiredTitle'), text: t('connect.expired') };
   if (c.status === 'error') return { icon: 'alert-triangle', title: t('error.unknown'), text: errorText(t, c.error) };
-  const intro = c.error?.code === 'wrong_server' ? t('error.wrong_server_host', { host: fixedHost }) : t('connect.intro');
+  const intro = c.error?.code === 'wrong_server' ? t('error.wrong_server_host', { host: fixedHost }) : t('connect.introToken');
   const server = fixedHost ? ` ${t('connect.server', { host: fixedHost })}` : '';
-  return { icon: 'cloud', title: t('connect.title'), text: `${intro}${server} ${t('connect.hint')}` };
+  return { icon: 'cloud', title: t('connect.title'), text: `${intro}${server}` };
 }
 
 /** The main button for a connection that isn't usable, or null. */
@@ -117,7 +114,7 @@ export function ConnectionEmpty({ api, connection, actions = true, compact = fal
   const t = api.i18n.t;
   const c = connection;
   if (c.status === 'loading' || c.status === 'connecting') {
-    return h(Loading, { label: c.status === 'connecting' ? t('connect.approving') : t('connect.checking') });
+    return h(Loading, { label: c.status === 'connecting' ? t('connect.connecting') : t('connect.checking') });
   }
   const m = connectionMessage(t, c);
   const label = connectLabel(t, c);
@@ -133,7 +130,7 @@ export function ConnectionSettings({ api, connection }) {
   const c = connection;
   let row;
   if (c.status === 'connected') {
-    row = h(SettingRow, { label: connectedText(t, c.conn), description: t('connect.accountHint') },
+    row = h(SettingRow, { label: connectedText(t, c.conn), description: t('connect.accountHintToken') },
       h(Row, { gap: 2 },
         h(Button, { variant: 'secondary', onClick: () => void c.switchAccount() }, t('connect.switch')),
         h(Button, { variant: 'secondary', onClick: () => void c.signOut() }, t('connect.disconnect'))));
@@ -145,5 +142,10 @@ export function ConnectionSettings({ api, connection }) {
       h(Button, { onClick: () => void c.connect() }, connectLabel(t, c)));
   }
   return h(Stack, { gap: 4 },
-    h(Section, { title: t('settings.title'), description: t('settings.privacyOpenCloud') }, row));
+    h(Section, { title: t('settings.title'), description: t('settings.privacyOpenCloud') }, row),
+    h(Section, { title: t('connect.howtoTitle') },
+      h(Stack, { gap: 2 },
+        h(Text, { tone: 'muted', size: 'xs' }, t('connect.howtoUsername')),
+        h(Text, { tone: 'muted', size: 'xs' }, t('connect.howtoToken')),
+        h(Text, { tone: 'muted', size: 'xs' }, t('connect.howtoDialog')))));
 }

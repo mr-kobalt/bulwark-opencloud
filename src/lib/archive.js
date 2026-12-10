@@ -6,6 +6,7 @@ import { createClient } from './client.js';
 import { getConnection } from './connection.js';
 import { errorText, NcError } from './errors.js';
 import { joinPath, sanitizeFileName, uniqueName, uploadFolder } from './paths.js';
+import { loadPluginSettings } from './settings.js';
 import { uploadFile } from './chunked.js';
 
 const FROM_CLOUD_KEY = 'fromCloud';
@@ -67,8 +68,8 @@ export async function archiveCopy(api, conn, file, settings = {}) {
  * return undefined, so the composer still attaches the original file.
  */
 export async function autoArchive(api, payload) {
-  const settings = api.plugin.settings ?? {};
-  if (settings.archiveAttachments === false) return undefined;
+  const settings = await loadPluginSettings(api).catch(() => null);
+  if (!settings || settings.archiveAttachments === false) return undefined;
 
   let file = payload?.file ?? null;
   if (!file) {

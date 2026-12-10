@@ -193,8 +193,11 @@ export function createClient(api, conn) {
       const endpoint = normalized === '/'
         ? `/graph/v1beta1/drives/${drive}/root/createLink`
         : `/graph/v1beta1/drives/${drive}/items/${encodeURIComponent(entry.fileId)}/createLink`;
-      const body = { type: 'view' };
-      if (password) body.password = password;
+      // OpenCloud's sharing service requires a password for public links
+      // (SHARING_PUBLIC_SHARE_MUST_HAVE_PASSWORD defaults to true). Generate
+      // one when the caller did not supply it.
+      const secret = password || localPassword();
+      const body = { type: 'view', password: secret };
       if (expireDate) body.expirationDateTime = `${expireDate}T23:59:59Z`;
       const data = await graph(api, origin, endpoint, {
         method: 'POST',
@@ -206,7 +209,7 @@ export function createClient(api, conn) {
       return {
         id: String(data.id ?? ''),
         url: new URL(raw, origin).href,
-        password: password || '',
+        password: secret,
         expireDate: expireDate || '',
         name: baseName(normalized),
       };
