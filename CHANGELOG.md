@@ -12,8 +12,11 @@
 - Create public read-only share links with Libre Graph `createLink`.
 - Settings for attachment copies and share-link expiry on the plugin's own
   Settings page.
-- Optional automatic archive of attachments from newly received mail, off by
-  default and using the same `Attachments/<date>` folder.
+
+### Removed
+- Automatic archive of attachments from received mail. Bulwark only reports
+  new mail while the webmail is open, so the copy could not be relied on.
+  The per-attachment "Save to OpenCloud" action remains.
 
 ### Fixed
 - Outgoing attachment copies now finish before the composer can delete the

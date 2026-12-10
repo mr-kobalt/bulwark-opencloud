@@ -1,7 +1,7 @@
 {
   "id": "opencloud",
   "name": "OpenCloud",
-  "version": "1.2.3-opencloud.4",
+  "version": "1.2.3-opencloud.5",
   "author": "Bulwark Mail Community; OpenCloud fork",
   "description": "Connect your OpenCloud: attach files from it as real attachments, save attachments and messages to it, and keep a copy of outgoing attachments in your OpenCloud. Your app token stays on the webmail server.",
   "type": "ui-extension",
@@ -216,9 +216,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "ca": {
       "common.cancel": "Cancel·la",
@@ -390,9 +388,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "cs": {
       "common.cancel": "Zrušit",
@@ -564,9 +560,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "da": {
       "common.cancel": "Annuller",
@@ -738,9 +732,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "de": {
       "common.cancel": "Abbrechen",
@@ -912,9 +904,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "en": {
       "common.cancel": "Cancel",
@@ -1081,14 +1071,12 @@
       "connect.howtoToken": "App Token: in OpenCloud open Settings → App Tokens, create a token and copy it.",
       "connect.howtoDialog": "In the next dialog, enter the username as Username and the App Token as Password or key.",
       "settings.options": "OpenCloud settings",
-      "settings.optionsHelp": "Options for attachment copies from sent and received mail, and for share links.",
+      "settings.optionsHelp": "Options for outgoing attachment copies and share links.",
       "settings.loading": "Loading settings…",
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "es": {
       "common.cancel": "Cancelar",
@@ -1260,9 +1248,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "fa": {
       "common.cancel": "انصراف",
@@ -1434,9 +1420,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "fr": {
       "common.cancel": "Annuler",
@@ -1608,9 +1592,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "he": {
       "common.cancel": "ביטול",
@@ -1782,9 +1764,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "hu": {
       "common.cancel": "Mégse",
@@ -1956,9 +1936,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "it": {
       "common.cancel": "Annulla",
@@ -2130,9 +2108,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "ja": {
       "common.cancel": "キャンセル",
@@ -2304,9 +2280,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "ko": {
       "common.cancel": "취소",
@@ -2478,9 +2452,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "lv": {
       "common.cancel": "Atcelt",
@@ -2652,9 +2624,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "mn": {
       "common.cancel": "Цуцлах",
@@ -2826,9 +2796,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "nb": {
       "common.cancel": "Avbryt",
@@ -3000,9 +2968,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "nl": {
       "common.cancel": "Annuleren",
@@ -3174,9 +3140,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "pl": {
       "common.cancel": "Anuluj",
@@ -3348,9 +3312,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "pt": {
       "common.cancel": "Cancelar",
@@ -3522,9 +3484,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "ro": {
       "common.cancel": "Anulează",
@@ -3696,9 +3656,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "ru": {
       "common.cancel": "Отмена",
@@ -3865,14 +3823,12 @@
       "connect.howtoToken": "Токен приложения: в OpenCloud откройте «Настройки» → «Токены приложений», создайте токен и скопируйте его.",
       "connect.howtoDialog": "В следующем окне введите имя пользователя как «Имя пользователя», а токен — как «Пароль или ключ».",
       "settings.options": "Настройки OpenCloud",
-      "settings.optionsHelp": "Параметры копирования вложений из отправленных и полученных писем, а также ссылок.",
+      "settings.optionsHelp": "Параметры копирования вложений из отправленных писем и ссылок.",
       "settings.loading": "Загрузка настроек…",
       "settings.sharePasswordNote": "OpenCloud требует пароль для публичных ссылок. Пароль создаётся автоматически; его можно изменить.",
       "share.passwordRequired": "OpenCloud требует пароль для публичных ссылок.",
       "files.passwordHint": "Скопируйте пароль и отправьте его отдельно, если его нет в письме.",
-      "connect.connecting": "Введите имя пользователя OpenCloud и токен приложения в диалоговом окне.",
-      "setting.archiveIncoming": "Копировать вложения из полученных писем",
-      "setting.archiveIncoming.help": "При получении нового письма с вложениями копировать их в OpenCloud в фоновом режиме. По умолчанию выключено."
+      "connect.connecting": "Введите имя пользователя OpenCloud и токен приложения в диалоговом окне."
     },
     "sk": {
       "common.cancel": "Zrušiť",
@@ -4044,9 +4000,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "tr": {
       "common.cancel": "İptal",
@@ -4218,9 +4172,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "uk": {
       "common.cancel": "Скасувати",
@@ -4392,9 +4344,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "zh-TW": {
       "common.cancel": "取消",
@@ -4566,9 +4516,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     },
     "zh": {
       "common.cancel": "取消",
@@ -4740,9 +4688,7 @@
       "settings.sharePasswordNote": "OpenCloud requires a password for public share links. The password is generated automatically and can be edited.",
       "share.passwordRequired": "OpenCloud requires a password for public links.",
       "files.passwordHint": "Copy the password and send it separately if it is not in the message.",
-      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog.",
-      "setting.archiveIncoming": "Also copy attachments from received mail",
-      "setting.archiveIncoming.help": "When a new message arrives with attachments, copy them to OpenCloud in the background. Off by default."
+      "connect.connecting": "Enter your OpenCloud username and App Token in the dialog."
     }
   }
 }

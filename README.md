@@ -56,11 +56,6 @@ returns. A failure never blocks the message. Files with the same name and size
 already in the folder are not copied twice, and files picked from OpenCloud are
 skipped.
 
-Attachments from received mail can optionally be copied to the same folder.
-That is off by default and controlled by the user settings below. Incoming
-copies run while Bulwark Mail is open and are limited to the 25 MB the webmail
-can read from a stored message.
-
 ## Saving mail to OpenCloud
 
 - An attachment's menu (the "…" button) has **Save to OpenCloud**.
@@ -82,7 +77,6 @@ User settings are on the plugin's own **Settings > OpenCloud** page:
 | --- | --- | --- |
 | Share links expire after (days) | 0 | Default expiry; 0 means no expiry. |
 | Keep a copy of attachments in OpenCloud | on | Copy files attached in the composer to the archive folder. |
-| Also copy attachments from received mail | off | Copy attachments of new inbox messages to the archive folder. |
 | Attachment archive folder | `Attachments` | Where automatic copies go. |
 | Attachment archive layout | one folder per day | `date` or `flat`. |
 | Confirm attachment copies | on | Show a notification when a copy finishes. |

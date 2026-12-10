@@ -48,7 +48,6 @@ describe('plugin settings', () => {
     await savePluginSettings(api, { archiveAttachments: false, archiveFolder: 'Copies', archiveLayout: 'flat', archiveNotify: false, expiryDays: 14 });
     expect(await api.storage.get(SETTINGS_KEY)).toEqual({
       archiveAttachments: false,
-      archiveIncoming: false,
       archiveFolder: 'Copies',
       archiveLayout: 'flat',
       archiveNotify: false,

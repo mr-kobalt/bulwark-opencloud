@@ -8,7 +8,6 @@
 import { setApi } from './lib/host.js';
 import { storedAccount } from './lib/connection.js';
 import { autoArchive } from './lib/archive.js';
-import { archiveIncoming } from './lib/incoming.js';
 import { emlName } from './lib/save.js';
 import { applyPickerResult } from './lib/picker-result.js';
 import { SettingsSection } from './ui/settings-section.js';
@@ -97,9 +96,6 @@ export const hooks = {
   // Keep a copy of every locally attached file in OpenCloud. Returning
   // undefined leaves the composer's normal attachment flow untouched.
   onBeforeBlobUpload: (payload) => (bg ? autoArchive(bg, payload) : undefined),
-  onNewEmailReceived: (payload) => {
-    if (bg) void archiveIncoming(bg, payload);
-  },
 };
 
 export const slots = {

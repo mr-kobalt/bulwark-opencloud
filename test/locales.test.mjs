@@ -36,7 +36,6 @@ describe('translations', () => {
     for (const key of [
       'settings.options', 'settings.optionsHelp', 'settings.loading',
       'setting.archiveAttachments', 'setting.archiveAttachments.help',
-      'setting.archiveIncoming', 'setting.archiveIncoming.help',
       'setting.archiveFolder', 'setting.archiveFolder.help',
       'setting.archiveLayout', 'setting.archiveLayout.help',
       'setting.archiveNotify', 'setting.archiveNotify.help',
