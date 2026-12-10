@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { emlName, saveAttachment, saveMessage, planUpload } from '../src/lib/save.js';
 import { onAction, registerActions, hooks, activate } from '../src/index.js';
 import manifest from '../manifest.json' with { type: 'json' };

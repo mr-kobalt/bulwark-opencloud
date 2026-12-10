@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { canDownload, downloadToComputer, attachToNewMessage } from '../src/lib/files.js';
 import { registerActions, slots } from '../src/index.js';
 import manifest from '../manifest.json' with { type: 'json' };

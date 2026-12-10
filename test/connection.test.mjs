@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi, proxyResponse } from '../../test-utils/fake-api.mjs';
+import { fakeApi, proxyResponse } from '../test-utils/fake-api.mjs';
 import {
   adminServer, approveServer, getConnection, startLoginFlow, pollLoginFlow, disconnect,
 } from '../src/lib/connection.js';

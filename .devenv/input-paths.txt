@@ -1,0 +1,11 @@
+/home/kobalt/.config/nixpkgs/overlays
+/home/kobalt/.config/nixpkgs/overlays.nix
+/home/kobalt/Code/personal/bulwark-opencloud/.devenv/bootstrap/bootstrapLib.nix
+/home/kobalt/Code/personal/bulwark-opencloud/.devenv/bootstrap/default.nix
+/home/kobalt/Code/personal/bulwark-opencloud/.devenv/bootstrap/resolve-lock.nix
+/home/kobalt/Code/personal/bulwark-opencloud/.env
+/home/kobalt/Code/personal/bulwark-opencloud/devenv.local.nix
+/home/kobalt/Code/personal/bulwark-opencloud/devenv.lock
+/home/kobalt/Code/personal/bulwark-opencloud/devenv.nix
+/home/kobalt/Code/personal/bulwark-opencloud/devenv.yaml
+/run/user/1000/devenv-e29f150/processes/native-manager.pid

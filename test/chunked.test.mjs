@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi, proxyResponse } from '../../test-utils/fake-api.mjs';
+import { fakeApi, proxyResponse } from '../test-utils/fake-api.mjs';
 import { uploadFile, discardUpload, resumeKey, chunkName, UPLOADS_KEY } from '../src/lib/chunked.js';
 
 const conn = { origin: 'https://c.example', userId: 'alice' };

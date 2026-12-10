@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi, proxyResponse } from '../../test-utils/fake-api.mjs';
+import { fakeApi, proxyResponse } from '../test-utils/fake-api.mjs';
 import { createClient, localPassword, BUFFERED_LIMIT } from '../src/lib/client.js';
 
 const conn = { origin: 'https://c.example', userId: 'alice' };

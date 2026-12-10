@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { linkBlock, escapeHtml } from '../src/lib/links.js';
 import { hooks } from '../src/index.js';
 import manifest from '../manifest.json' with { type: 'json' };

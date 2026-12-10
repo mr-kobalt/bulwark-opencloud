@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as React from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
-import { fakeApi, proxyResponse } from '../../test-utils/fake-api.mjs';
+import { fakeApi, proxyResponse } from '../test-utils/fake-api.mjs';
 import { setApi } from '../src/lib/host.js';
 import { PluginDialog } from '../src/ui/dialog.js';
 import manifest from '../manifest.json' with { type: 'json' };

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { attachEntries, shareEntries } from '../src/lib/attach.js';
 
 const entries = [

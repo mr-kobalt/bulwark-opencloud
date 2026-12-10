@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { offerLargeUpload, hooks, activate } from '../src/index.js';
 import { offloadFile } from '../src/ui/offload-dialog.js';
 import { planUpload } from '../src/lib/save.js';

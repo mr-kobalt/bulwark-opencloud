@@ -4,7 +4,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import * as React from 'react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { fakeApi } from '../../test-utils/fake-api.mjs';
+import { fakeApi } from '../test-utils/fake-api.mjs';
 import { onAction, registerActions, slots } from '../src/index.js';
 import { PickerDialog } from '../src/ui/picker-dialog.js';
 import manifest from '../manifest.json' with { type: 'json' };
