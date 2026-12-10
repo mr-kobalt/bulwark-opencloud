@@ -35,7 +35,15 @@ export async function loadPluginSettings(api) {
   const legacy = api.plugin?.settings && typeof api.plugin.settings === 'object' ? api.plugin.settings : {};
   let stored = null;
   try { stored = await api.storage.get(SETTINGS_KEY); } catch { /* storage may be unavailable */ }
-  return normalize({ ...DEFAULT_SETTINGS, ...legacy, ...(stored && typeof stored === 'object' ? stored : {}) });
+  // Carry over the old archive fields. The old expiry default (14 days) was
+  // not a choice the user made, and OpenCloud may disallow public expiry.
+  const migrated = {
+    archiveAttachments: legacy.archiveAttachments,
+    archiveFolder: legacy.archiveFolder,
+    archiveLayout: legacy.archiveLayout,
+    archiveNotify: legacy.archiveNotify,
+  };
+  return normalize({ ...DEFAULT_SETTINGS, ...migrated, ...(stored && typeof stored === 'object' ? stored : {}) });
 }
 
 let saveChain = Promise.resolve();

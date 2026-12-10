@@ -15,7 +15,7 @@ describe('plugin settings', () => {
         archiveFolder: 'Old mail',
         archiveLayout: 'flat',
         archiveNotify: false,
-        expiryDays: 7,
+        expiryDays: 0,
       },
     });
     expect(await loadPluginSettings(api)).toMatchObject({
@@ -23,7 +23,7 @@ describe('plugin settings', () => {
       archiveFolder: 'Old mail',
       archiveLayout: 'flat',
       archiveNotify: false,
-      expiryDays: 7,
+      expiryDays: 0,
     });
 
     await api.storage.set(SETTINGS_KEY, {
@@ -44,7 +44,7 @@ describe('plugin settings', () => {
 
   it('normalizes values and saves them', async () => {
     const api = fakeApi({ settings: { archiveLayout: 'bad', archiveFolder: '   ', expiryDays: 999 } });
-    expect(await loadPluginSettings(api)).toMatchObject({ archiveLayout: 'date', archiveFolder: 'Attachments', expiryDays: 365 });
+    expect(await loadPluginSettings(api)).toMatchObject({ archiveLayout: 'date', archiveFolder: 'Attachments', expiryDays: 0 });
     await savePluginSettings(api, { archiveAttachments: false, archiveFolder: 'Copies', archiveLayout: 'flat', archiveNotify: false, expiryDays: 14 });
     expect(await api.storage.get(SETTINGS_KEY)).toEqual({
       archiveAttachments: false,
