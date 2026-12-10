@@ -52,7 +52,7 @@ let saveChain = Promise.resolve();
 export function savePluginSettings(api, settings) {
   const value = normalize(settings);
   saveChain = saveChain
-    .then(() => api.storage.set(SETTINGS_KEY, value))
+    .then(() => api.storage.set(SETTINGS_KEY, value, { sync: true }))
     .catch(() => {});
   return saveChain;
 }
