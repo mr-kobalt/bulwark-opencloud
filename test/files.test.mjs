@@ -46,7 +46,7 @@ describe('the Files page', () => {
   it('is a page in the navigation', async () => {
     const api = fakeApi({ translations: manifest.locales });
     await registerActions(api);
-    expect(api.calls('ui.setPages')[0].args[0]).toEqual([{ id: 'files', title: 'Nextcloud', icon: 'cloud' }]);
+    expect(api.calls('ui.setPages')[0].args[0]).toEqual([{ id: 'files', title: 'OpenCloud', icon: 'cloud' }]);
     expect(typeof slots['app-page'].component).toBe('function');
     expect(manifest.permissions).toEqual(expect.arrayContaining(['ui:app-page', 'compose:open', 'ui:download-file']));
   });

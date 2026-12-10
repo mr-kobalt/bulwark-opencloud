@@ -1,4 +1,4 @@
-// WebDAV request bodies and a small parser for Nextcloud's multistatus
+// WebDAV request bodies and a small parser for OpenCloud's multistatus
 // answers. The sandbox has DOMParser, but the unit tests run in Node, and the
 // answers are simple enough for a tolerant regex parser that ignores which
 // namespace prefixes the server picked.
@@ -7,42 +7,36 @@ import { baseName, hrefToPath } from './paths.js';
 
 const PROPS = `<d:prop>
   <d:displayname/><d:getcontentlength/><d:getcontenttype/><d:getlastmodified/><d:resourcetype/><d:getetag/>
-  <oc:fileid/><oc:size/><oc:permissions/>
+  <oc:name/><oc:fileid/><oc:size/><oc:permissions/><oc:privatelink/>
 </d:prop>`;
 
-const NS = 'xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns" xmlns:nc="http://nextcloud.org/ns"';
+const NS = 'xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"';
 
 export const PROPFIND_BODY = `<?xml version="1.0" encoding="UTF-8"?>
 <d:propfind ${NS}>${PROPS}</d:propfind>`;
 
 function xmlEscape(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
-/** A DAV `like` pattern matching names that contain `text`. */
+/** A KQL pattern matching names that contain `text`. */
 export function likePattern(text) {
-  // % and _ are the wildcards of a DAV like; take them literally.
-  return `%${String(text).replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+  // A double quote is written twice inside a quoted KQL value.
+  return `name:"*${String(text).replace(/"/g, '""')}*"`;
 }
 
 /**
- * A SEARCH body for the user's files: names containing `query`, or with
- * `recent` the newest files (folders left out), newest first.
+ * A REPORT body for OpenCloud's search service. `recent` asks for every file
+ * by name; the caller sorts the answer by modification time.
  */
-export function searchBody({ userId, query = '', recent = false, limit = 50 }) {
-  const where = recent
-    ? '<d:not><d:is-collection/></d:not>'
-    : `<d:like><d:prop><d:displayname/></d:prop><d:literal>${xmlEscape(likePattern(query))}</d:literal></d:like>`;
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<d:searchrequest ${NS}>
-<d:basicsearch>
-<d:select>${PROPS}</d:select>
-<d:from><d:scope><d:href>/files/${xmlEscape(userId)}</d:href><d:depth>infinity</d:depth></d:scope></d:from>
-<d:where>${where}</d:where>
-<d:orderby><d:order><d:prop><d:getlastmodified/></d:prop><d:descending/></d:order></d:orderby>
-<d:limit><d:nresults>${Math.max(1, Math.min(200, Number(limit) || 50))}</d:nresults></d:limit>
-</d:basicsearch>
-</d:searchrequest>`;
+export function searchBody({ query = '', recent = false, limit = 50 } = {}) {
+  const pattern = recent ? 'name:*' : likePattern(query);
+  const n = Math.max(1, Math.min(200, Number(limit) || 50));
+  return `<?xml version="1.0" encoding="utf-8"?>
+<oc:search-files ${NS}>
+${PROPS}
+<oc:search><oc:pattern>${xmlEscape(pattern)}</oc:pattern><oc:limit>${n}</oc:limit></oc:search>
+</oc:search-files>`;
 }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
@@ -105,14 +99,14 @@ export function parseMultistatus(xml) {
 }
 
 /** A file or folder as the plugin uses it. */
-export function toEntry({ href, props }, userId) {
-  const path = hrefToPath(href, userId);
+export function toEntry({ href, props }, spaceId) {
+  const path = hrefToPath(href, spaceId);
   if (path === null) return null;
   const isFolder = /<(?:[\w.-]+:)?collection\b/.test(props.resourcetype ?? '');
   const sizeRaw = props.size ?? props.getcontentlength;
   const size = Number(sizeRaw);
   const modified = Date.parse(decodeXml(props.getlastmodified ?? ''));
-  const displayName = decodeXml(props.displayname ?? '').trim();
+  const displayName = decodeXml(props.name ?? props.displayname ?? '').trim();
   return {
     path,
     name: baseName(path) || displayName || '',
@@ -121,6 +115,7 @@ export function toEntry({ href, props }, userId) {
     type: isFolder ? '' : (decodeXml(props.getcontenttype ?? '') || 'application/octet-stream'),
     modified: Number.isFinite(modified) ? modified : 0,
     fileId: props.fileid ? decodeXml(props.fileid) : '',
+    privateLink: props.privatelink ? decodeXml(props.privatelink) : '',
     permissions: props.permissions ? decodeXml(props.permissions) : '',
     etag: props.getetag ? decodeXml(props.getetag).replace(/"/g, '') : '',
   };

@@ -1,15 +1,13 @@
-// Talks to the user's Nextcloud through the webmail's secret proxy. The
-// proxy adds the app password; this code never sees it.
+// Talks to the user's OpenCloud through the webmail's secret proxy. The
+// proxy adds the app token; this code never sees it.
 
 import { NcError, errorFromException, errorFromResponse } from './errors.js';
 import { PROPFIND_BODY, parseMultistatus, searchBody, sortEntries, toEntry } from './webdav.js';
-import { baseName, davFilesUrl, joinPath, normalizePath, parentPath } from './paths.js';
+import { baseName, davFilesUrl, davFolderUrl, joinPath, normalizePath, parentPath } from './paths.js';
 
-export const CREDENTIAL = 'nextcloud';
+export const CREDENTIAL = 'opencloud';
 /** Largest download taken in one piece; bigger ones are streamed. */
 export const BUFFERED_LIMIT = 24 * 1024 * 1024;
-
-const OCS_HEADERS = { 'OCS-APIRequest': 'true', Accept: 'application/json' };
 
 /** Low-level request: throws NcError, returns the proxy result when it went through. */
 export async function ncRequest(api, url, init = {}, { kind, accept = [] } = {}) {
@@ -31,42 +29,54 @@ function parseJson(body) {
   try { return JSON.parse(String(body ?? '')); } catch { throw new NcError('bad_answer'); }
 }
 
-/** OCS call with JSON answer; returns ocs.data. */
-export async function ocs(api, origin, path, init = {}, opts = {}) {
-  const sep = path.includes('?') ? '&' : '?';
-  const res = await ncRequest(api, `${origin}${path}${sep}format=json`, {
+/** A Libre Graph call with a JSON answer. `path` starts with /graph/... */
+export async function graph(api, origin, path, init = {}, { kind } = {}) {
+  const res = await ncRequest(api, `${origin}${path}`, {
     ...init,
-    headers: { ...OCS_HEADERS, ...(init.headers ?? {}) },
+    headers: { Accept: 'application/json', ...(init.headers ?? {}) },
     responseType: 'text',
-  }, opts);
-  return parseJson(res.body)?.ocs?.data;
+  }, { kind });
+  return parseJson(res.body);
 }
 
 /**
- * A client for one connection: { origin, userId }.
+ * A client for one connection: { origin, spaceId }.
  */
 export function createClient(api, conn) {
-  const { origin, userId } = conn;
-  const fileUrl = (path) => davFilesUrl(origin, userId, path);
+  const { origin, spaceId } = conn;
+  const fileUrl = (path) => davFilesUrl(origin, spaceId, path);
+  const folderUrl = (path) => davFolderUrl(origin, spaceId, path);
 
-  async function propfind(path, depth = 1) {
-    const res = await ncRequest(api, fileUrl(path), {
+  async function propfind(path, depth = 1, folder = false) {
+    const res = await ncRequest(api, folder ? folderUrl(path) : fileUrl(path), {
       method: 'PROPFIND',
       headers: { Depth: String(depth), 'Content-Type': 'application/xml; charset=utf-8' },
       body: PROPFIND_BODY,
       responseType: 'text',
     });
-    return parseMultistatus(res.body).map((r) => toEntry(r, userId)).filter(Boolean);
+    return parseMultistatus(res.body).map((r) => toEntry(r, spaceId)).filter(Boolean);
+  }
+
+  async function runSearch({ query = '', recent = false, limit = 50, signal } = {}) {
+    const res = await ncRequest(api, folderUrl('/'), {
+      method: 'REPORT',
+      headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+      body: searchBody({ query, recent, limit }),
+      responseType: 'text',
+      signal,
+    });
+    const entries = parseMultistatus(res.body).map((r) => toEntry(r, spaceId)).filter(Boolean);
+    return recent ? entries.sort((a, b) => b.modified - a.modified) : entries;
   }
 
   const client = {
     origin,
-    userId,
+    spaceId,
 
     /** The files and folders in `path`, folders first. */
     async list(path, locale) {
       const self = normalizePath(path);
-      const entries = await propfind(self, 1);
+      const entries = await propfind(self, 1, true);
       return sortEntries(entries.filter((e) => e.path !== self), locale);
     },
 
@@ -76,7 +86,17 @@ export function createClient(api, conn) {
         const [entry] = await propfind(path, 0);
         return entry ?? null;
       } catch (err) {
-        if (err instanceof NcError && err.code === 'not_found') return null;
+        // A collection may require the trailing slash OpenCloud's web client
+        // uses. Try that form before deciding the path is missing.
+        if (err instanceof NcError && (err.code === 'not_found' || err.status === 301 || err.status === 308)) {
+          try {
+            const [entry] = await propfind(path, 0, true);
+            return entry ?? null;
+          } catch (retry) {
+            if (retry instanceof NcError && retry.code === 'not_found') return null;
+            throw retry;
+          }
+        }
         throw err;
       }
     },
@@ -88,12 +108,13 @@ export function createClient(api, conn) {
     },
 
     async recent({ limit = 50, signal } = {}) {
-      return runSearch({ recent: true, limit, signal });
+      const entries = await runSearch({ recent: true, limit, signal });
+      return entries.filter((e) => !e.isFolder).slice(0, Math.max(1, Math.min(200, Number(limit) || 50)));
     },
 
     /** Create a folder; an existing one is fine. */
     async mkdir(path) {
-      await ncRequest(api, fileUrl(path), { method: 'MKCOL' }, { accept: [405] });
+      await ncRequest(api, folderUrl(path), { method: 'MKCOL' }, { accept: [405] });
     },
 
     /** Create a folder and its parents. */
@@ -165,65 +186,48 @@ export function createClient(api, conn) {
      * (YYYY-MM-DD) are optional.
      */
     async share(path, { password, expireDate } = {}) {
-      const form = new URLSearchParams();
-      form.set('path', normalizePath(path));
-      form.set('shareType', '3');
-      form.set('permissions', '1');
-      if (password) form.set('password', password);
-      if (expireDate) form.set('expireDate', expireDate);
-      const data = await ocs(api, origin, '/ocs/v2.php/apps/files_sharing/api/v1/shares', {
+      const normalized = normalizePath(path);
+      const entry = await client.stat(normalized);
+      if (!entry) throw new NcError('not_found');
+      const drive = encodeURIComponent(spaceId);
+      const endpoint = normalized === '/'
+        ? `/graph/v1beta1/drives/${drive}/root/createLink`
+        : `/graph/v1beta1/drives/${drive}/items/${encodeURIComponent(entry.fileId)}/createLink`;
+      const body = { type: 'view' };
+      if (password) body.password = password;
+      if (expireDate) body.expirationDateTime = `${expireDate}T23:59:59Z`;
+      const data = await graph(api, origin, endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: form.toString(),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
       }, { kind: 'share' });
-      const url = data?.url;
-      if (typeof url !== 'string' || !/^https?:\/\//.test(url)) throw new NcError('bad_answer');
-      return { id: String(data.id ?? ''), url, password: password || '', expireDate: expireDate || '', name: baseName(path) };
+      const raw = data?.link?.webUrl;
+      if (typeof raw !== 'string' || !raw) throw new NcError('bad_answer');
+      return {
+        id: String(data.id ?? ''),
+        url: new URL(raw, origin).href,
+        password: password || '',
+        expireDate: expireDate || '',
+        name: baseName(normalized),
+      };
     },
 
     /** A password that meets the server's password rules. */
     async generatePassword() {
-      try {
-        const data = await ocs(api, origin, '/ocs/v2.php/apps/password_policy/api/v1/generate');
-        if (typeof data?.password === 'string' && data.password) return data.password;
-      } catch { /* the app may be off; fall back */ }
       return localPassword();
     },
 
-    /**
-     * A public Talk conversation for a calendar event; resolves to its link.
-     * Talk caps conversation names at 255 characters.
-     */
-    async createTalkRoom(name, description = '') {
-      const data = await ocs(api, origin, '/ocs/v2.php/apps/spreed/api/v4/room', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roomType: 3, roomName: name.slice(0, 255), ...(description ? { description } : {}) }),
-      });
-      if (typeof data?.token !== 'string' || !data.token) throw new NcError('bad_answer');
-      return `${origin}/call/${encodeURIComponent(data.token)}`;
-    },
-
-    /** Where to open a file in the Nextcloud web interface. */
+    /** Where to open a file in the OpenCloud web interface. */
     webUrl(entry) {
-      if (entry.fileId) return `${origin}/f/${encodeURIComponent(entry.fileId)}`;
-      const dir = entry.isFolder ? entry.path : parentPath(entry.path);
-      return `${origin}/apps/files/?dir=${encodeURIComponent(dir)}`;
+      if (entry.privateLink) {
+        try { return new URL(entry.privateLink, origin).href; } catch { return entry.privateLink; }
+      }
+      if (!entry.fileId) return origin;
+      return `${origin}/f/${encodeURIComponent(entry.fileId)}`;
     },
 
     joinPath,
   };
-
-  async function runSearch({ query, recent, limit, signal }) {
-    const res = await ncRequest(api, `${origin}/remote.php/dav/`, {
-      method: 'SEARCH',
-      headers: { 'Content-Type': 'text/xml; charset=utf-8' },
-      body: searchBody({ userId, query, recent, limit }),
-      responseType: 'text',
-      signal,
-    });
-    return parseMultistatus(res.body).map((r) => toEntry(r, userId)).filter((e) => e && e.path !== '/');
-  }
 
   return client;
 }

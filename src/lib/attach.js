@@ -1,7 +1,8 @@
-// Files picked in Nextcloud end up in the message either as real
+// Files picked in OpenCloud end up in the message either as real
 // attachments (downloaded, uploaded to the mail server, handed to the
 // composer) or as share links.
 
+import { markFromCloud } from './archive.js';
 import { NcError, mailError } from './errors.js';
 
 function randomId() {
@@ -22,6 +23,8 @@ export async function attachEntries(api, client, entries, { onAttach, onProgress
     report(0, entry.size);
     const bytes = await client.download(entry, { signal, onProgress: report });
     if (signal?.aborted) throw new NcError('cancelled');
+    // This file already lives in OpenCloud; do not archive a second copy.
+    await markFromCloud(api, entry).catch(() => {});
     const type = entry.type || 'application/octet-stream';
     let blob;
     try {

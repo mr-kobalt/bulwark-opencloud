@@ -17,7 +17,7 @@ describe('the link block', () => {
       link({ id: 'l2', name: 'a<b>.txt', size: 0, password: 'pw1', includePassword: true, expireDate: '2026-11-01' }),
       link({ id: 'l3', name: 'secret.zip', password: 'pw2', includePassword: false }),
     ], 'en');
-    expect(block.html).toContain('<strong>Files shared with Nextcloud</strong>');
+    expect(block.html).toContain('<strong>Files shared with OpenCloud</strong>');
     expect(block.html).toContain('<a href="https://c.example/s/abc">Report 2026.pdf</a> (2 KB)');
     expect(block.html).toContain('a&lt;b&gt;.txt</a> (password: pw1, available until 2026-11-01)');
     expect(block.html).not.toContain('pw2');

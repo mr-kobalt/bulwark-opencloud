@@ -4,7 +4,7 @@ import { emlName, saveAttachment, saveMessage, planUpload } from '../src/lib/sav
 import { onAction, registerActions, hooks, activate } from '../src/index.js';
 import manifest from '../manifest.json' with { type: 'json' };
 
-const conn = { origin: 'https://c.example', userId: 'alice' };
+const conn = { origin: 'https://c.example', spaceId: 'storage-users-1$abc' };
 
 function client(taken = []) {
   return { ...conn, mkdirp: async () => {}, names: async () => taken };
@@ -22,7 +22,7 @@ function apiFor(extra = {}) {
   });
 }
 
-describe('saving mail to Nextcloud', () => {
+describe('saving mail to OpenCloud', () => {
   it('names a message after its subject', () => {
     expect(emlName('Re: Invoice 10/2026')).toBe('Re_ Invoice 10_2026.eml');
     expect(emlName('')).toBe('message.eml');
@@ -36,7 +36,7 @@ describe('saving mail to Nextcloud', () => {
     expect(path).toBe('/Docs/invoice (2).pdf');
     expect(api.calls('email.getAttachment')[0].args).toEqual(['e1', 'b1']);
     const [, url, init] = api.calls('proxy.fetch')[0].args;
-    expect(url).toBe('https://c.example/remote.php/dav/files/alice/Docs/invoice%20(2).pdf');
+    expect(url).toBe('https://c.example/dav/spaces/storage-users-1%24abc/Docs/invoice%20(2).pdf');
     expect(init.method).toBe('PUT');
     expect(init.body.size).toBe(4);
     expect(init.headers['Content-Type']).toBe('application/pdf');
@@ -60,14 +60,14 @@ describe('saving mail to Nextcloud', () => {
 });
 
 describe('the save actions', () => {
-  it('adds "Save to Nextcloud" to attachments and to the open message', async () => {
+  it('adds "Save to OpenCloud" to attachments and to the open message', async () => {
     const api = apiFor();
     await registerActions(api);
     const calls = api.calls('ui.setActions').map((c) => [c.args[0], c.args[1].map((a) => [a.id, a.label])])
       .filter(([surface]) => surface !== 'composer-attach-menu');
     expect(calls).toEqual([
-      ['attachment-menu', [['save-attachment', 'Save to Nextcloud']]],
-      ['reader-actions', [['save-message', 'Save message to Nextcloud']]],
+      ['attachment-menu', [['save-attachment', 'Save to OpenCloud']]],
+      ['reader-actions', [['save-message', 'Save message to OpenCloud']]],
     ]);
   });
 
@@ -75,10 +75,10 @@ describe('the save actions', () => {
     const api = apiFor({ 'ui.openDialog': async () => ({ path: '/Docs/invoice.pdf' }) });
     await onAction(api, { surface: 'attachment-menu', actionId: 'save-attachment', context: { emailId: 'e1', blobId: 'b1', name: 'invoice.pdf', size: 4 } });
     expect(api.calls('ui.openDialog')[0].args[0]).toMatchObject({
-      title: 'Save invoice.pdf to Nextcloud', slot: 'plugin-dialog',
+      title: 'Save invoice.pdf to OpenCloud', slot: 'plugin-dialog',
       extraProps: { view: 'save', kind: 'attachment', emailId: 'e1', blobId: 'b1', name: 'invoice.pdf', size: 4 },
     });
-    expect(api.calls('toast.success')[0].args[0]).toBe('Saved to Nextcloud: /Docs/invoice.pdf');
+    expect(api.calls('toast.success')[0].args[0]).toBe('Saved to OpenCloud: /Docs/invoice.pdf');
   });
 
   it('names a saved message after its subject', async () => {

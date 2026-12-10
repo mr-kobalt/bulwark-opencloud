@@ -1,13 +1,12 @@
-// Uploads to Nextcloud. Small files go up in one PUT. Bigger ones use
-// Nextcloud's chunked upload v2: MKCOL an upload folder, PUT numbered
-// chunks, then MOVE the virtual ".file" to the destination. The upload
-// folder is remembered per file, so a cancelled or failed upload resumes
-// with the chunks the server already has.
+// Uploads to OpenCloud. Small files go up in one PUT. Bigger ones use
+// OpenCloud's old chunking: each part is PUT to
+// "<destination>-<chunking-id>-<total>-<index>", and the server assembles
+// them when the last part arrives. The upload id is remembered per file, so
+// a failed upload can be retried without inventing a second transfer.
 
 import { ncRequest } from './client.js';
 import { NcError } from './errors.js';
-import { davFilesUrl, davUploadsUrl } from './paths.js';
-import { parseMultistatus, decodeXml } from './webdav.js';
+import { davFilesUrl } from './paths.js';
 
 export const CHUNK_SIZE = 10 * 1024 * 1024;
 export const UPLOADS_KEY = 'uploads';
@@ -19,7 +18,7 @@ export function resumeKey(destPath, file) {
 }
 
 function newUploadId() {
-  return `bulwark-${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36)}`;
+  return `chunking-${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36)}`;
 }
 
 /**
@@ -30,33 +29,6 @@ function newUploadId() {
  */
 export async function inMemory(blob) {
   return new Blob([await blob.arrayBuffer()], { type: blob.type });
-}
-
-export function chunkName(index) {
-  return String(index + 1).padStart(5, '0');
-}
-
-/** The chunks already on the server: name -> size. Null when the upload folder is gone. */
-export async function listChunks(api, conn, uploadId) {
-  let res;
-  try {
-    res = await ncRequest(api, davUploadsUrl(conn.origin, conn.userId, uploadId), {
-      method: 'PROPFIND',
-      headers: { Depth: '1', 'Content-Type': 'application/xml; charset=utf-8' },
-      body: '<?xml version="1.0"?><d:propfind xmlns:d="DAV:"><d:prop><d:getcontentlength/><d:resourcetype/></d:prop></d:propfind>',
-      responseType: 'text',
-    });
-  } catch (err) {
-    if (err instanceof NcError && err.code === 'not_found') return null;
-    throw err;
-  }
-  const chunks = new Map();
-  for (const { href, props } of parseMultistatus(res.body)) {
-    const name = decodeURIComponent(href.replace(/\/+$/, '').split('/').pop() ?? '');
-    if (!/^\d{1,5}$/.test(name)) continue;
-    chunks.set(name.padStart(5, '0'), Number(decodeXml(props.getcontentlength ?? '0')) || 0);
-  }
-  return chunks;
 }
 
 async function withRetry(fn, { retries, signal, wait }) {
@@ -79,7 +51,7 @@ export async function uploadFile(api, conn, file, destPath, {
   onProgress, signal, chunkSize = CHUNK_SIZE, retries = 2, wait = (ms) => new Promise((r) => setTimeout(r, ms)),
 } = {}) {
   const size = file.size;
-  const destUrl = davFilesUrl(conn.origin, conn.userId, destPath);
+  const destUrl = davFilesUrl(conn.origin, conn.spaceId, destPath);
   if (size <= chunkSize) {
     const body = await inMemory(file);
     await withRetry(() => ncRequest(api, destUrl, {
@@ -96,56 +68,40 @@ export async function uploadFile(api, conn, file, destPath, {
   const key = resumeKey(destPath, file);
   const saved = (await api.storage.get(UPLOADS_KEY)) ?? {};
   let record = saved[key] ?? null;
-  let have = new Map();
-  if (record) {
-    const listed = await listChunks(api, conn, record.id);
-    if (listed) have = listed;
-    else record = null;
-  }
   const resumed = !!record;
   if (!record) {
-    record = { id: newUploadId(), startedAt: Date.now() };
-    await ncRequest(api, davUploadsUrl(conn.origin, conn.userId, record.id), {
-      method: 'MKCOL',
-      headers: { Destination: destUrl },
-      signal,
-    });
-    await api.storage.set(UPLOADS_KEY, { ...saved, [key]: record });
+    record = {
+      id: newUploadId(),
+      total: Math.ceil(size / chunkSize),
+      chunkSize,
+      startedAt: Date.now(),
+    };
+    saved[key] = record;
+    await api.storage.set(UPLOADS_KEY, saved);
   }
 
-  const count = Math.ceil(size / chunkSize);
+  const partSize = Number(record.chunkSize) || chunkSize;
+  const total = Number(record.total) || Math.ceil(size / partSize);
   let sent = 0;
-  for (let i = 0; i < count; i++) {
-    const start = i * chunkSize;
-    const end = Math.min(size, start + chunkSize);
-    if (have.get(chunkName(i)) === end - start) sent += end - start;
-  }
-  onProgress?.(sent, size);
+  onProgress?.(0, size);
 
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < total; i++) {
     if (signal?.aborted) throw new NcError('cancelled');
-    const start = i * chunkSize;
-    const end = Math.min(size, start + chunkSize);
-    const name = chunkName(i);
-    if (have.get(name) === end - start) continue;
+    const start = i * partSize;
+    const end = Math.min(size, start + partSize);
+    const target = `${destUrl}-${record.id}-${total}-${i}`;
     const base = sent;
     const body = await inMemory(file.slice(start, end));
-    await withRetry(() => ncRequest(api, davUploadsUrl(conn.origin, conn.userId, record.id, name), {
+    await withRetry(() => ncRequest(api, target, {
       method: 'PUT',
-      headers: { Destination: destUrl, 'OC-Total-Length': String(size), 'Content-Type': 'application/octet-stream' },
+      headers: { 'Content-Type': 'application/octet-stream' },
       body,
       onProgress: (loaded) => onProgress?.(base + loaded, size),
       signal,
     }), { retries, signal, wait });
-    sent += end - start;
+    sent = end;
     onProgress?.(sent, size);
   }
-
-  await withRetry(() => ncRequest(api, davUploadsUrl(conn.origin, conn.userId, record.id, '.file'), {
-    method: 'MOVE',
-    headers: { Destination: destUrl, 'OC-Total-Length': String(size) },
-    signal,
-  }), { retries, signal, wait });
 
   const after = (await api.storage.get(UPLOADS_KEY)) ?? {};
   delete after[key];
@@ -153,13 +109,11 @@ export async function uploadFile(api, conn, file, destPath, {
   return { path: destPath, chunked: true, resumed };
 }
 
-/** Give up on an unfinished upload: delete its chunks on the server and forget it. */
+/** Give up on an unfinished upload: forget its transfer id. */
 export async function discardUpload(api, conn, file, destPath) {
   const key = resumeKey(destPath, file);
   const saved = (await api.storage.get(UPLOADS_KEY)) ?? {};
-  const record = saved[key];
-  if (!record) return false;
-  await ncRequest(api, davUploadsUrl(conn.origin, conn.userId, record.id), { method: 'DELETE' }, { accept: [404] }).catch(() => {});
+  if (!saved[key]) return false;
   delete saved[key];
   await api.storage.set(UPLOADS_KEY, saved);
   return true;

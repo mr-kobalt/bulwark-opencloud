@@ -6,7 +6,7 @@ const t = (key) => en[key] ?? key;
 const res = (status, body = '', extra = {}) => ({ status, ok: status >= 200 && status < 300, headers: {}, body, ...extra });
 
 describe('errors', () => {
-  it('maps Nextcloud status codes to plain errors', () => {
+  it('maps OpenCloud status codes to plain errors', () => {
     expect(errorFromResponse(res(200))).toBeNull();
     expect(errorFromResponse(res(401)).code).toBe('auth');
     expect(errorFromResponse(res(403)).code).toBe('forbidden');
@@ -26,11 +26,11 @@ describe('errors', () => {
     expect(errorFromResponse(res(403, '', { proxyError: 'blocked_address' })).code).toBe('blocked');
   });
 
-  it('keeps Nextcloud\'s own message for refusals', () => {
+  it('keeps OpenCloud\'s own message for refusals', () => {
     const body = JSON.stringify({ ocs: { meta: { status: 'failure', statuscode: 400, message: 'Password needs to be at least 10 characters long.' } } });
     const err = errorFromResponse(res(400, body));
     expect(err.code).toBe('rejected');
-    expect(errorText(t, err)).toBe('Nextcloud refused this. (Password needs to be at least 10 characters long.)');
+    expect(errorText(t, err)).toBe('OpenCloud refused this. (Password needs to be at least 10 characters long.)');
     const dav = '<d:error xmlns:d="DAV:" xmlns:s="http://sabredav.org/ns"><s:exception>X</s:exception><s:message>Insufficient space in /</s:message></d:error>';
     expect(errorFromResponse(res(507, dav)).detail).toBe('Insufficient space in /');
   });
@@ -44,7 +44,7 @@ describe('errors', () => {
     const ctrl = new AbortController();
     ctrl.abort();
     expect(errorFromException(new Error('whatever'), ctrl.signal).code).toBe('cancelled');
-    expect(errorText(t, new TypeError('x is undefined'))).toBe('Something went wrong with Nextcloud. (x is undefined)');
+    expect(errorText(t, new TypeError('x is undefined'))).toBe('Something went wrong with OpenCloud. (x is undefined)');
   });
 
   it('offers to sign in again only for sign-in problems', () => {

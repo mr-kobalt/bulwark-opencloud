@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-// "From Nextcloud" in the composer's Attach menu: the click's composerId
+// "From OpenCloud" in the composer's Attach menu: the click's composerId
 // goes to the picker dialog, and the picker attaches to that composer.
 import { afterEach, describe, expect, it } from 'vitest';
 import * as React from 'react';
@@ -57,7 +57,7 @@ describe('the Attach menu entry', () => {
       'ui.openDialog': async () => ({ action: 'links', links: [{ id: 'x', name: 'n', url: 'https://c/s/1' }] }),
       'composer.replaceSelection': async () => { throw new Error('composer.replaceSelection: that composer is not open any more'); },
     } });
-    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: { composerId: 'c1' } });
+    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'c1' } });
     expect(api.calls('toast.error')).toHaveLength(1);
     expect(api.calls('toast.success')).toHaveLength(0);
   });
@@ -66,7 +66,7 @@ describe('the Attach menu entry', () => {
     const api = fakeApi({ translations: manifest.locales });
     await registerActions(api);
     const call = api.calls('ui.setActions').find((c) => c.args[0] === 'composer-attach-menu');
-    expect(call.args[1]).toEqual([{ id: 'from-nextcloud', label: 'From Nextcloud', icon: 'cloud' }]);
+    expect(call.args[1]).toEqual([{ id: 'from-opencloud', label: 'From OpenCloud', icon: 'cloud' }]);
     expect(slots['composer-attachment-source']).toBeUndefined();
     expect(manifest.permissions).toContain('ui:composer-toolbar');
     expect(manifest.permissions).toContain('email:blob-write');
@@ -74,7 +74,7 @@ describe('the Attach menu entry', () => {
 
   it('attaches the picked files to the composer that was clicked', async () => {
     const api = apiWithPicker();
-    const done = onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: { composerId: 'composer-7' } });
+    const done = onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'composer-7' } });
     expect(api.calls('ui.openDialog')[0].args[0]).toMatchObject({ slot: 'plugin-dialog', extraProps: { view: 'picker', composerId: 'composer-7' } });
     await screen.findByText('a.pdf');
     fireEvent.click(row('a.pdf'));
@@ -86,12 +86,12 @@ describe('the Attach menu entry', () => {
       ['composer-7', { blobId: 'blob-a.pdf', name: 'a.pdf', type: 'application/pdf', size: 3 }],
       ['composer-7', { blobId: 'blob-b.png', name: 'b.png', type: 'image/png', size: 2 }],
     ]);
-    expect(api.calls('toast.success')[0].args[0]).toBe('Attached from Nextcloud: 2');
+    expect(api.calls('toast.success')[0].args[0]).toBe('Attached from OpenCloud: 2');
   });
 
   it('says which file the composer refused and keeps it selected', async () => {
     const api = apiWithPicker({ attach: async (id, blob) => blob.name !== 'b.png' });
-    void onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: { composerId: 'c1' } });
+    void onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'c1' } });
     await screen.findByText('a.pdf');
     fireEvent.click(row('a.pdf'));
     fireEvent.click(row('b.png'));
@@ -100,12 +100,12 @@ describe('the Attach menu entry', () => {
     // a.pdf is in the message now; only b.png stays ticked for another try.
     expect(within(row('a.pdf')).getByRole('checkbox').getAttribute('aria-checked')).toBe('false');
     expect(within(row('b.png')).getByRole('checkbox').getAttribute('aria-checked')).toBe('true');
-    expect(api.calls('toast.success')[0].args[0]).toBe('Attached from Nextcloud: 1');
+    expect(api.calls('toast.success')[0].args[0]).toBe('Attached from OpenCloud: 1');
   });
 
   it('puts "Share as link" links into the message at the caret', async () => {
     const api = apiWithPicker();
-    const done = onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: { composerId: 'c1' } });
+    const done = onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'c1' } });
     await screen.findByText('a.pdf');
     fireEvent.click(row('a.pdf'));
     fireEvent.click(screen.getByRole('button', { name: 'Share as link…' }));
@@ -115,7 +115,7 @@ describe('the Attach menu entry', () => {
     expect(call.args[0]).toBe('c1');
     expect(Object.keys(call.args[1])).toEqual(['html']);
     expect(call.args[1].html).toContain('<a href="https://c.example/s/a.pdf">a.pdf</a>');
-    expect(call.args[1].html).toContain('Files shared with Nextcloud');
+    expect(call.args[1].html).toContain('Files shared with OpenCloud');
     expect(call.args[2]).toBeUndefined();
     expect(api.storageSnapshot()).not.toHaveProperty('pendingLinks');
     expect(api.calls('toast.success')[0].args[0]).toBe('Links added to the message: 1');
@@ -124,9 +124,9 @@ describe('the Attach menu entry', () => {
 
   it('does nothing without a composer id or when the dialog is closed', async () => {
     const api = fakeApi({ translations: manifest.locales, handlers: { 'ui.openDialog': async () => null } });
-    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: {} });
+    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: {} });
     expect(api.calls('ui.openDialog')).toHaveLength(0);
-    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-nextcloud', context: { composerId: 'c1' } });
+    await onAction(api, { surface: 'composer-attach-menu', actionId: 'from-opencloud', context: { composerId: 'c1' } });
     expect(api.calls('ui.openDialog')).toHaveLength(1);
     expect(api.calls('toast.success')).toHaveLength(0);
     expect(api.calls('composer.replaceSelection')).toHaveLength(0);

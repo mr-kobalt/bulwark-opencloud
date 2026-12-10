@@ -4,7 +4,7 @@ import { offerFirstRun, slots } from '../src/index.js';
 import manifest from '../manifest.json' with { type: 'json' };
 
 describe('first run', () => {
-  it('points a user without a Nextcloud account to Settings once', async () => {
+  it('points a user without an OpenCloud account to Settings once', async () => {
     const api = fakeApi({ translations: manifest.locales, handlers: { 'proxy.accounts': async () => [] } });
     expect(await offerFirstRun(api)).toBe(true);
     expect(api.calls('toast.info')[0].args[0]).toBe(manifest.locales.en['firstrun.offer']);
@@ -12,16 +12,17 @@ describe('first run', () => {
     expect(api.calls('toast.info')).toHaveLength(1);
   });
 
-  it('says nothing when Nextcloud is already connected', async () => {
-    const api = fakeApi({ handlers: { 'proxy.accounts': async () => [{ credentialId: 'nextcloud', origin: 'https://c', connected: true }] } });
+  it('says nothing when OpenCloud is already connected', async () => {
+    const api = fakeApi({ handlers: { 'proxy.accounts': async () => [{ credentialId: 'opencloud', origin: 'https://c', connected: true }] } });
     expect(await offerFirstRun(api)).toBe(false);
     expect(api.calls('toast.info')).toHaveLength(0);
   });
 });
 
 describe('manifest', () => {
-  it('keeps the app password in a user credential, never in settings', () => {
-    expect(manifest.credentials.nextcloud).toEqual({ label: 'Nextcloud', scope: 'user', inject: { type: 'basic' } });
+  it('keeps the app token in a user credential, never in settings', () => {
+    expect(manifest.credentials.opencloud).toEqual({ label: 'OpenCloud user ID and App Token', scope: 'user', inject: { type: 'basic' } });
+    expect(manifest.credentials.nextcloud).toBeUndefined();
     const fields = JSON.stringify({ ...manifest.settingsSchema, ...manifest.configSchema }).toLowerCase();
     expect(fields).not.toMatch(/password"\s*:\s*\{\s*"type"\s*:\s*"string"/);
     expect(Object.keys(manifest.configSchema)).toContain('serverUrl');

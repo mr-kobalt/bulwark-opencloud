@@ -14,7 +14,7 @@ function fakeClient() {
   };
 }
 
-describe('attaching files from Nextcloud', () => {
+describe('attaching files from OpenCloud', () => {
   it('downloads each file, uploads it to the mail server and hands it to the composer', async () => {
     const api = fakeApi({ handlers: { 'jmap.uploadBlob': async (bytes, name, type) => ({ blobId: `blob-${name}`, size: bytes.byteLength, type }) } });
     const attached = [];
@@ -59,7 +59,7 @@ describe('attaching files from Nextcloud', () => {
     expect(new Set(links.map((l) => l.id)).size).toBe(2);
   });
 
-  it('blames the mail server, not Nextcloud, when it refuses the upload', async () => {
+  it('blames the mail server, not OpenCloud, when it refuses the upload', async () => {
     const limited = fakeApi({ handlers: { 'jmap.uploadBlob': async () => { throw new Error('Rate limited by server'); } } });
     await expect(attachEntries(limited, fakeClient(), entries, { onAttach: async () => true })).rejects.toMatchObject({ code: 'mail_rate_limited' });
     const broken = fakeApi({ handlers: { 'jmap.uploadBlob': async () => { throw new Error('Upload failed: 500'); } } });

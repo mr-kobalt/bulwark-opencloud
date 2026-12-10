@@ -30,7 +30,7 @@ export function linkBlock(t, links, locale) {
     const extra = details(t, l, locale);
     return `<li><a href="${escapeHtml(safeUrl(l.url))}">${escapeHtml(l.name || l.url)}</a>${extra.length ? ` (${escapeHtml(extra.join(', '))})` : ''}</li>`;
   }).join('');
-  const html = `<div class="nextcloud-links"><p><strong>${escapeHtml(title)}</strong></p><ul>${items}</ul></div>`;
+  const html = `<div class="opencloud-links"><p><strong>${escapeHtml(title)}</strong></p><ul>${items}</ul></div>`;
   const lines = usable.map((l) => {
     const extra = details(t, l, locale);
     return `- ${l.name || l.url}: ${safeUrl(l.url)}${extra.length ? ` (${extra.join(', ')})` : ''}`;

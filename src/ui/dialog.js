@@ -8,13 +8,11 @@ import { createClient } from '../lib/client.js';
 import { useConnection } from './connection-ui.js';
 import { AccountDialog, ConnectionDialogBody } from './account-dialog.js';
 import { PickerDialog } from './picker-dialog.js';
-import { OffloadDialog } from './offload-dialog.js';
 import { SaveDialog } from './save-dialog.js';
 import { ShareDialog } from './share-dialog.js';
 
 const VIEWS = {
   picker: PickerDialog,
-  offload: OffloadDialog,
   save: SaveDialog,
   share: ShareDialog,
 };
@@ -31,10 +29,7 @@ export function PluginDialog(props) {
   const View = VIEWS[props.view];
   if (!View) return null;
   if (connection.status !== 'connected' || !client) {
-    // A large file whose offer can't go ahead (the sign-in expired): Cancel
-    // attaches it as usual rather than leaving it out of the message.
-    const cancelled = props.view === 'offload' ? { action: 'attach' } : null;
-    return h(ConnectionDialogBody, { api, connection, onCancel: () => props.onResult?.(cancelled) });
+    return h(ConnectionDialogBody, { api, connection, onCancel: () => props.onResult?.(null) });
   }
   return h(View, { ...props, api, client, report: connection.report });
 }

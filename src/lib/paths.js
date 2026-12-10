@@ -1,7 +1,8 @@
-// Paths inside the user's Nextcloud and the WebDAV URLs for them.
+// Paths inside the user's OpenCloud personal space and the WebDAV URLs for
+// them.
 //
-// A path is always absolute inside the user's files, "/" for the root,
-// without a trailing slash: "/Documents/Invoices".
+// A path is always absolute inside the space, "/" for the root, without a
+// trailing slash: "/Documents/Invoices".
 
 /** Clean up a path: one leading slash, no empty, "." or ".." segments. */
 export function normalizePath(path) {
@@ -47,44 +48,47 @@ export function encodePath(path) {
   return normalizePath(path).split('/').map((s) => encodeURIComponent(s)).join('/');
 }
 
-export function davFilesUrl(origin, userId, path) {
-  const p = normalizePath(path);
-  return `${origin}/remote.php/dav/files/${encodeURIComponent(userId)}${p === '/' ? '/' : encodePath(p)}`;
+/** The WebDAV root of one OpenCloud space, decoded. */
+export function davRootPath(spaceId) {
+  return `/dav/spaces/${spaceId}`;
 }
 
-export function davUploadsUrl(origin, userId, uploadId, chunk) {
-  const base = `${origin}/remote.php/dav/uploads/${encodeURIComponent(userId)}/${encodeURIComponent(uploadId)}`;
-  return chunk === undefined ? base : `${base}/${encodeURIComponent(chunk)}`;
+/** The WebDAV URL of a file or folder in a space. */
+export function davFilesUrl(origin, spaceId, path) {
+  const p = normalizePath(path);
+  return `${origin}/dav/spaces/${encodeURIComponent(spaceId)}${p === '/' ? '/' : encodePath(p)}`;
+}
+
+/** Like davFilesUrl, but with the trailing slash WebDAV expects on folders. */
+export function davFolderUrl(origin, spaceId, path) {
+  const url = davFilesUrl(origin, spaceId, path);
+  return url.endsWith('/') ? url : `${url}/`;
 }
 
 /**
- * The file path for an href from a WebDAV answer, or null when the href is
- * not inside this user's files. Nextcloud may live under a sub-path
- * ("/cloud/remote.php/..."), and the href may be a full URL.
+ * The file path for an href from an OpenCloud WebDAV answer, or null when the
+ * href is not inside this space. OpenCloud may live under a sub-path, and the
+ * href may be a full URL.
  */
-export function hrefToPath(href, userId) {
-  let pathname = String(href ?? '');
-  try { pathname = new URL(pathname, 'http://x').pathname; } catch { return null; }
-  const marker = `/remote.php/dav/files/${encodeURIComponent(userId)}`;
-  let i = pathname.indexOf(marker);
-  let rest;
-  if (i >= 0) rest = pathname.slice(i + marker.length);
-  else {
-    // Some servers send the user id unencoded.
-    const plain = `/remote.php/dav/files/${userId}`;
-    i = pathname.indexOf(plain);
-    if (i < 0) return null;
-    rest = pathname.slice(i + plain.length);
-  }
-  if (rest && !rest.startsWith('/')) return null;
+export function hrefToPath(href, spaceId) {
+  let pathname;
+  try { pathname = new URL(String(href ?? ''), 'http://x').pathname; } catch { return null; }
+  let decoded;
   try {
-    return normalizePath(rest.split('/').map((s) => decodeURIComponent(s)).join('/'));
+    // Decode the path as a whole so "%24" and "$" in the space id compare equal.
+    decoded = pathname.split('/').map((s) => decodeURIComponent(s)).join('/');
   } catch {
     return null;
   }
+  const root = davRootPath(spaceId);
+  const i = decoded.indexOf(root);
+  if (i < 0) return null;
+  const rest = decoded.slice(i + root.length);
+  if (rest && !rest.startsWith('/')) return null;
+  return normalizePath(rest);
 }
 
-/** A file name Nextcloud accepts: no slashes, no control characters, not empty. */
+/** A file name OpenCloud accepts: no slashes, no control characters, not empty. */
 export function sanitizeFileName(name, fallback = 'file') {
   const cleaned = String(name ?? '')
     // eslint-disable-next-line no-control-regex
@@ -114,7 +118,7 @@ export function uniqueName(name, taken) {
 
 /** The upload folder for today: base, or base/YYYY-MM-DD with the "date" layout. */
 export function uploadFolder(base, layout, date = new Date()) {
-  const root = normalizePath(base || 'Mail attachments');
+  const root = normalizePath(base || 'Attachments');
   if (layout !== 'date') return root;
   const day = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   return joinPath(root, day);

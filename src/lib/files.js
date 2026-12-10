@@ -1,6 +1,7 @@
 // Actions of the Files page that don't need React: download a file to the
 // computer, attach it to a new message, upload with resume.
 
+import { markFromCloud } from './archive.js';
 import { NcError, errorFromException, mailError } from './errors.js';
 import { joinPath, sanitizeFileName } from './paths.js';
 
@@ -16,7 +17,7 @@ export function canDownload(entry) {
   return !BLOCKED_EXT.has(ext) && !BLOCKED_TYPE.test(entry?.type ?? '');
 }
 
-/** Download a file from Nextcloud to the user's computer. */
+/** Download a file from OpenCloud to the user's computer. */
 export async function downloadToComputer(api, client, entry, { onProgress, signal } = {}) {
   if (!canDownload(entry)) throw new NcError('forbidden', { detail: 'file type' });
   const bytes = await client.download(entry, { onProgress, signal });
@@ -30,6 +31,7 @@ export async function downloadToComputer(api, client, entry, { onProgress, signa
 /** Open the composer with the file attached. */
 export async function attachToNewMessage(api, client, entry, { onProgress, signal } = {}) {
   const bytes = await client.download(entry, { onProgress, signal });
+  await markFromCloud(api, entry).catch(() => {});
   const type = entry.type || 'application/octet-stream';
   let blob;
   try {
